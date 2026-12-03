@@ -86,11 +86,11 @@ export default function TutorPanel() {
       {!error && (loading || students.length > 0) && uid && (
         <>
           <div className="flex flex-wrap items-start gap-5">
-            <LessonForm key={data ? 'ready' : 'loading'} tutorId={uid} students={students} loading={loading} defaultSubjectName={subject} notify={show} onSaved={reload} />
-            <BankForm key={data ? 'ready' : 'loading'} tutorId={uid} loading={loading} defaultSubjectName={subject} notify={show} />
+            <LessonForm key={data ? 'lesson-ready' : 'lesson-loading'} tutorId={uid} students={students} loading={loading} defaultSubjectName={subject} notify={show} onSaved={reload} />
+            <BankForm key={data ? 'bank-ready' : 'bank-loading'} tutorId={uid} loading={loading} defaultSubjectName={subject} notify={show} />
           </div>
           <ExamsSection
-            key={data ? 'ready' : 'loading'}
+            key={data ? 'exams-ready' : 'exams-loading'}
             students={students}
             exams={data?.exams ?? []}
             loading={loading}
@@ -443,7 +443,7 @@ function ExamsSection({
       ) : rows.length === 0 ? (
         <EmptyState compact title="Belum ada ujian" body="Tambah jadwal UH, PTS, atau PAS siswamu lewat form di atas." mood="idle" />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-cream-deep" tabIndex={0} role="region" aria-label="Tabel ujian siswa">
+        <div className="relative overflow-x-auto rounded-2xl border border-cream-deep" tabIndex={0} role="region" aria-label="Tabel ujian siswa">
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <thead>
               <tr className="text-left text-muted">
@@ -578,7 +578,7 @@ function StudentsTable({ students, lessons, exams, loading }: { students: Studen
       {loading ? (
         <div aria-hidden="true" className="h-32 animate-pulse rounded-2xl bg-cream" />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-cream-deep" tabIndex={0} role="region" aria-label="Tabel siswaku">
+        <div className="relative overflow-x-auto rounded-2xl border border-cream-deep" tabIndex={0} role="region" aria-label="Tabel siswaku">
           <table className="w-full min-w-[560px] border-collapse text-sm">
             <thead>
               <tr className="text-left text-muted">

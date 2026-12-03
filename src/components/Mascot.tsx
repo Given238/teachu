@@ -28,6 +28,8 @@ export function Mascot({
       src="/mascot/mascot.png"
       alt={alt}
       width={size}
+      height={Math.round(size * 1.03)}
+      decoding="async"
       style={{ width: size, height: 'auto' }}
       className={cn('block', `mascot-${mood}`, mood !== 'think' && className)}
       draggable={false}

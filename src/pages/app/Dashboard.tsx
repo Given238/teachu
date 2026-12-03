@@ -29,7 +29,7 @@ import { fetchStudentProfile } from '../../lib/tutorActions'
 import type { Profile } from '../../lib/types'
 import { useAsync } from '../../lib/useAsync'
 import { usePageMeta } from '../../lib/usePageMeta'
-import { ErrorPanel, h2, PanelHeader } from './ui'
+import { ErrorPanel, h2, PageHeader, PanelHeader } from './ui'
 
 const PINK = '#B8277E'
 const subjectColor = (name: string) => getSubject(name)?.color ?? PINK
@@ -57,12 +57,15 @@ function OwnDashboard() {
 function TutorHint() {
   usePageMeta('Dashboard')
   return (
+    <>
+    <PageHeader title="Dashboard" />
     <EmptyState title="Dashboard ini buat siswa" body="Pilih siswa di panel tutor (tabel Siswaku) buat lihat dashboard mereka." mood="idle">
       <ButtonLink to="/app/tutor">Buka panel tutor</ButtonLink>
       <ButtonLink to="/app/calendar" variant="outline">
         Lihat kalender
       </ButtonLink>
     </EmptyState>
+    </>
   )
 }
 
@@ -81,9 +84,12 @@ function TutorStudentDashboard({ studentId }: { studentId: string }) {
 
   if (!loading && !error && data && !data.allowed) {
     return (
+      <>
+      <PageHeader title="Dashboard siswa" />
       <EmptyState title="Siswa ini bukan siswamu" body="Kamu cuma bisa lihat dashboard siswa yang terhubung ke akunmu." mood="shake">
         <ButtonLink to="/app/tutor">Balik ke panel tutor</ButtonLink>
       </EmptyState>
+      </>
     )
   }
   const viewing = data?.allowed ? data : null
@@ -211,6 +217,7 @@ function DashboardSkeleton() {
 // ---------------------------------------------------------------------
 
 function QuizTrend({ lessons }: { lessons: LessonRow[] }) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const points = quizTrend(lessons)
   const scored = points.filter((p) => p.score != null)
   const summary = scored.length
@@ -243,7 +250,9 @@ function QuizTrend({ lessons }: { lessons: LessonRow[] }) {
                   connectNulls
                   dot={{ r: 4, fill: PINK, strokeWidth: 0 }}
                   activeDot={{ r: 6 }}
-                  isAnimationActive={false}
+                  isAnimationActive={!reducedMotion}
+                  animationDuration={280}
+                  animationEasing="ease-out"
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -359,7 +368,11 @@ function ExamSchedule({ exams, readOnly = false }: { exams: ExamRow[]; readOnly?
                   </strong>
                   {e.scope && <span className="text-xs text-muted">{e.scope}</span>}
                 </div>
-                <Pill bg={days <= 7 ? '#FDE68A' : '#F7ECE2'}>{countdown(days)}</Pill>
+                <span className="flex flex-none items-center gap-1">
+                  {/* exam panic: the mascot trembles at H-3 and closer */}
+                  {days <= 3 && <Mascot size={30} mood="shake" alt="" />}
+                  <Pill bg={days <= 7 ? '#FDE68A' : '#F7ECE2'}>{countdown(days)}</Pill>
+                </span>
               </li>
             )
           })}

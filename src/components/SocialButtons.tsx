@@ -1,4 +1,4 @@
-import { instagramUrl, whatsappUrl } from '../lib/config'
+import { hasTiktok, instagramUrl, tiktokUrl, whatsappUrl } from '../lib/config'
 
 const cls =
   'flex items-center gap-2 rounded-[14px] border-2 border-ink px-4 py-3 font-extrabold text-ink no-underline ' +
@@ -33,6 +33,15 @@ export function SocialButtons() {
         </svg>
         Instagram
       </a>
+      {hasTiktok && (
+        <a href={tiktokUrl} className={`${cls} bg-brand-blue`} target="_blank" rel="noreferrer">
+          <svg {...icon}>
+            <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
+            <path d="M14 3c.5 2.6 2.4 4.4 5 4.6" />
+          </svg>
+          TikTok
+        </a>
+      )}
     </div>
   )
 }

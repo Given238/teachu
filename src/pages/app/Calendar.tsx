@@ -179,7 +179,7 @@ export default function Calendar() {
                     isToday ? 'border-primary' : 'border-cream-deep',
                   )}
                 >
-                  <span className={cn('text-[13px] font-bold', inMonth ? 'text-ink' : 'text-[#B29785]')}>
+                  <span className={cn('text-[13px] font-bold', inMonth ? 'text-ink' : 'text-[#7A6470]')}>
                     {p.day}
                     {isToday && <span className="sr-only"> (hari ini)</span>}
                   </span>

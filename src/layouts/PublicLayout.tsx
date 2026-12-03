@@ -28,7 +28,7 @@ function FullFooter() {
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8">
         <div className="flex flex-wrap justify-between gap-10">
           <div className="flex flex-[1_1_280px] flex-col gap-3">
-            <img src="/logo.png" alt="teach'u" className="h-11 w-auto self-start" />
+            <img src="/logo.png" alt="teach'u" width={194} height={44} loading="lazy" className="h-11 w-auto self-start" />
             <p className="m-0 max-w-[320px] leading-relaxed text-muted-2">
               Bimbel tutor sebaya. Seru belajarnya, disiplin progresnya.
             </p>
@@ -97,10 +97,19 @@ export function PublicLayout({
   children: ReactNode
 }) {
   useHashScroll()
+  const { pathname } = useLocation()
   return (
     <div className="flex min-h-screen flex-col bg-cream font-body text-ink">
+      <a
+        href="#konten"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+      >
+        Langsung ke konten
+      </a>
       {header === 'full' ? <FullHeader /> : header}
-      <main className="flex-1">{children}</main>
+      <main id="konten" tabIndex={-1} key={pathname} className="page-in flex-1 outline-none">
+        {children}
+      </main>
       {footer === 'full' ? <FullFooter /> : <SlimFooter note={footerNote} />}
     </div>
   )

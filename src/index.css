@@ -106,6 +106,18 @@
 .mascot-wiggle:hover { animation: wiggle 0.5s ease-in-out; }
 .floaty { animation: floaty 3s ease-in-out infinite; }
 
+/* page change: quick fade + 8px slide up */
+@keyframes page-in {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.page-in { animation: page-in 0.22s ease-out both; }
+.toast-in { animation: page-in 0.2s ease-out both; }
+
+/* hide the scrollbar of the mobile nav strip (it still scrolls) */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
