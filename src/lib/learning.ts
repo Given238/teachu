@@ -10,7 +10,7 @@ export type PersonName = { full_name: string } | null
 
 export type LessonRow = Lesson & { tutor: PersonName; student: PersonName }
 export type ExamRow = Exam & { student: PersonName }
-export type StudentOption = { id: string; full_name: string }
+export type StudentOption = { id: string; full_name: string; grade: string | null }
 
 const LESSON_SELECT =
   '*, tutor:profiles!lessons_tutor_id_fkey(full_name), student:profiles!lessons_student_id_fkey(full_name)'
@@ -38,7 +38,7 @@ export async function fetchExams(studentId?: string): Promise<ExamRow[]> {
 export async function fetchMyStudents(tutorId: string): Promise<StudentOption[]> {
   const { data, error } = await supabase
     .from('tutor_students')
-    .select('student:profiles!tutor_students_student_id_fkey(id, full_name)')
+    .select('student:profiles!tutor_students_student_id_fkey(id, full_name, grade)')
     .eq('tutor_id', tutorId)
   if (error) throw error
   const rows = (data ?? []) as unknown as { student: StudentOption | null }[]

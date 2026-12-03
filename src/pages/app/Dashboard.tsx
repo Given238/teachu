@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useAuth } from '../../auth/context'
 import { ButtonLink } from '../../components/Button'
@@ -16,6 +16,7 @@ import {
   examProgress,
   fetchExams,
   fetchLessons,
+  fetchMyStudents,
   nextLesson,
   quizTrend,
   subjectAverages,
@@ -24,6 +25,8 @@ import {
   type LessonRow,
 } from '../../lib/learning'
 import { getSubject, subjectTint } from '../../lib/subjects'
+import { fetchStudentProfile } from '../../lib/tutorActions'
+import type { Profile } from '../../lib/types'
 import { useAsync } from '../../lib/useAsync'
 import { usePageMeta } from '../../lib/usePageMeta'
 import { ErrorPanel, h2, PanelHeader } from './ui'
@@ -33,27 +36,96 @@ const subjectColor = (name: string) => getSubject(name)?.color ?? PINK
 const shortName = (name: string) => getSubject(name)?.short ?? name
 
 export default function Dashboard() {
+  const { role } = useAuth()
+  const [params] = useSearchParams()
+  const studentParam = params.get('student')
+  if (role === 'tutor') return studentParam ? <TutorStudentDashboard studentId={studentParam} /> : <TutorHint />
+  return <OwnDashboard />
+}
+
+function OwnDashboard() {
   usePageMeta('Dashboard', 'Progres belajarmu: nilai kuis, nilai ujian, jadwal ujian, dan sesi les berikutnya.')
-  const { user, profile, role } = useAuth()
+  const { user, profile } = useAuth()
   const uid = user?.id
   const { data, loading, error, reload } = useAsync(
     () => (uid ? Promise.all([fetchLessons(uid), fetchExams(uid)]) : Promise.resolve(null)),
     [uid],
   )
+  return <DashboardView profile={profile} lessons={data?.[0]} exams={data?.[1]} loading={loading} error={error} reload={reload} />
+}
 
-  if (role === 'tutor') {
+function TutorHint() {
+  usePageMeta('Dashboard')
+  return (
+    <EmptyState title="Dashboard ini buat siswa" body="Pilih siswa di panel tutor (tabel Siswaku) buat lihat dashboard mereka." mood="idle">
+      <ButtonLink to="/app/tutor">Buka panel tutor</ButtonLink>
+      <ButtonLink to="/app/calendar" variant="outline">
+        Lihat kalender
+      </ButtonLink>
+    </EmptyState>
+  )
+}
+
+/** Read-only view of one of the tutor's own students (RLS also enforces this server-side). */
+function TutorStudentDashboard({ studentId }: { studentId: string }) {
+  const { user } = useAuth()
+  const uid = user?.id
+  const { data, loading, error, reload } = useAsync(async () => {
+    if (!uid) return null
+    const mine = await fetchMyStudents(uid)
+    if (!mine.some((s) => s.id === studentId)) return { allowed: false as const }
+    const [profile, lessons, exams] = await Promise.all([fetchStudentProfile(studentId), fetchLessons(studentId), fetchExams(studentId)])
+    return { allowed: true as const, profile, lessons, exams }
+  }, [uid, studentId])
+  usePageMeta(data?.allowed && data.profile ? `Dashboard ${data.profile.full_name}` : 'Dashboard siswa')
+
+  if (!loading && !error && data && !data.allowed) {
     return (
-      <EmptyState title="Dashboard ini buat siswa" body="Progres siswamu ada di panel tutor dan kalender." mood="idle">
-        <ButtonLink to="/app/tutor">Buka panel tutor</ButtonLink>
-        <ButtonLink to="/app/calendar" variant="outline">
-          Lihat kalender
-        </ButtonLink>
+      <EmptyState title="Siswa ini bukan siswamu" body="Kamu cuma bisa lihat dashboard siswa yang terhubung ke akunmu." mood="shake">
+        <ButtonLink to="/app/tutor">Balik ke panel tutor</ButtonLink>
       </EmptyState>
     )
   }
+  const viewing = data?.allowed ? data : null
+  return (
+    <>
+      <div role="note" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-ink bg-[#FDE68A] px-4 py-3 font-bold">
+        <span>Mode lihat saja: ini dashboard {viewing?.profile?.full_name ?? 'siswamu'}.</span>
+        <ButtonLink to="/app/tutor" variant="outline" className="min-h-10 px-4 py-2 text-sm">
+          Balik ke panel tutor
+        </ButtonLink>
+      </div>
+      <DashboardView
+        profile={viewing?.profile ?? null}
+        lessons={viewing?.lessons}
+        exams={viewing?.exams}
+        loading={loading}
+        error={error}
+        reload={reload}
+        readOnly
+      />
+    </>
+  )
+}
 
-  const [lessons, exams] = data ?? [[], []]
-  const name = profile?.full_name?.split(' ')[0] || 'kamu'
+function DashboardView({
+  profile,
+  lessons = [],
+  exams = [],
+  loading,
+  error,
+  reload,
+  readOnly = false,
+}: {
+  profile: Profile | null
+  lessons?: LessonRow[]
+  exams?: ExamRow[]
+  loading: boolean
+  error: Error | null
+  reload: () => void
+  readOnly?: boolean
+}) {
+  const name = profile?.full_name?.split(' ')[0] || (readOnly ? 'siswa' : 'kamu')
   const meta = [
     profile?.username && `@${profile.username}`,
     profile?.grade && `Kelas ${profile.grade}`,
@@ -76,13 +148,15 @@ export default function Dashboard() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <h1 id="halo-h" className="m-0 font-heading text-[30px] font-bold">
-                Halo, {name}!
+                {readOnly ? (profile?.full_name ?? 'Dashboard siswa') : `Halo, ${name}!`}
               </h1>
               {meta.length > 0 && <p className="mt-1 mb-0 font-semibold text-muted">{meta.join(' · ')}</p>}
             </div>
-            <ButtonLink to="/tutors" variant="outline" className="tracking-[.5px]">
-              + BOOKING SESI
-            </ButtonLink>
+            {!readOnly && (
+              <ButtonLink to="/tutors" variant="outline" className="tracking-[.5px]">
+                + BOOKING SESI
+              </ButtonLink>
+            )}
           </div>
           {loading ? (
             <div aria-hidden="true" className="h-[74px] animate-pulse rounded-2xl bg-cream" />
@@ -109,11 +183,11 @@ export default function Dashboard() {
             </div>
             <div className="flex flex-wrap gap-4">
               <ExamProgress exams={exams} />
-              <ExamSchedule exams={exams} />
+              <ExamSchedule exams={exams} readOnly={readOnly} />
             </div>
             <div className="flex flex-wrap gap-4">
-              <RecentLessons lessons={lessons} />
-              <NextLesson lessons={lessons} />
+              <RecentLessons lessons={lessons} readOnly={readOnly} />
+              <NextLesson lessons={lessons} readOnly={readOnly} />
             </div>
           </>
         )
@@ -258,7 +332,7 @@ function ExamProgress({ exams }: { exams: ExamRow[] }) {
   )
 }
 
-function ExamSchedule({ exams }: { exams: ExamRow[] }) {
+function ExamSchedule({ exams, readOnly = false }: { exams: ExamRow[]; readOnly?: boolean }) {
   const today = todayYmd()
   const rows = upcomingExams(exams, today)
   return (
@@ -292,13 +366,13 @@ function ExamSchedule({ exams }: { exams: ExamRow[] }) {
         </ul>
       )}
       <Link to="/app/calendar" className="mt-auto text-sm font-semibold">
-        Lihat di kalender
+        {readOnly ? 'Lihat kalender semua siswa' : 'Lihat di kalender'}
       </Link>
     </Card>
   )
 }
 
-function RecentLessons({ lessons }: { lessons: LessonRow[] }) {
+function RecentLessons({ lessons, readOnly = false }: { lessons: LessonRow[]; readOnly?: boolean }) {
   const rows = doneLessons(lessons).slice(0, 4)
   return (
     <Card as="section" className={`${wide} gap-1`} aria-labelledby="terakhir-h">
@@ -313,8 +387,12 @@ function RecentLessons({ lessons }: { lessons: LessonRow[] }) {
         )}
       </div>
       {rows.length === 0 ? (
-        <EmptyState compact title="Belum ada sesi nih" body="Yuk booking dulu! Ringkasan tiap sesi bakal muncul di sini.">
-          <ButtonLink to="/tutors">Cari tutor</ButtonLink>
+        <EmptyState
+          compact
+          title="Belum ada sesi nih"
+          body={readOnly ? 'Catat sesi pertamanya lewat panel tutor.' : 'Yuk booking dulu! Ringkasan tiap sesi bakal muncul di sini.'}
+        >
+          <ButtonLink to={readOnly ? '/app/tutor' : '/tutors'}>{readOnly ? 'Catat sesi' : 'Cari tutor'}</ButtonLink>
         </EmptyState>
       ) : (
         <ul className="m-0 list-none p-0">
@@ -339,7 +417,7 @@ function RecentLessons({ lessons }: { lessons: LessonRow[] }) {
   )
 }
 
-function NextLesson({ lessons }: { lessons: LessonRow[] }) {
+function NextLesson({ lessons, readOnly = false }: { lessons: LessonRow[]; readOnly?: boolean }) {
   const next = nextLesson(lessons)
   if (!next) {
     return (
@@ -348,9 +426,11 @@ function NextLesson({ lessons }: { lessons: LessonRow[] }) {
           Sesi berikutnya
         </span>
         <strong className="text-xl">Belum ada jadwal</strong>
-        <span className="text-[15px] text-line-strong">Yuk booking sesi biar streak-mu lanjut!</span>
-        <ButtonLink to="/tutors" variant="outline" className="mt-auto">
-          Booking sesi
+        <span className="text-[15px] text-line-strong">
+          {readOnly ? 'Tambah jadwal sesi berikutnya lewat kalender.' : 'Yuk booking sesi biar streak-mu lanjut!'}
+        </span>
+        <ButtonLink to={readOnly ? '/app/calendar' : '/tutors'} variant="outline" className="mt-auto">
+          {readOnly ? 'Buka kalender' : 'Booking sesi'}
         </ButtonLink>
       </section>
     )
@@ -373,9 +453,11 @@ function NextLesson({ lessons }: { lessons: LessonRow[] }) {
         {where}
         {tutor && ` · Tutor ${tutor}`}
       </span>
-      <ButtonLink to={whatsappUrl(message)} target="_blank" rel="noreferrer" variant="outline" className="mt-auto">
-        Gabung sesi
-      </ButtonLink>
+      {!readOnly && (
+        <ButtonLink to={whatsappUrl(message)} target="_blank" rel="noreferrer" variant="outline" className="mt-auto">
+          Gabung sesi
+        </ButtonLink>
+      )}
     </section>
   )
 }
