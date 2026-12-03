@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>teach'u – Tutor kami</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF8EE}
+a{color:#A01F6C}a:hover{color:#7A1450}
+.card{transition:transform .15s ease, box-shadow .15s ease}
+.card:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 #2A1A24}
+@media (prefers-reduced-motion: reduce){.card{transition:none}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #2A1A24; background: #FFF8EE; min-height: 1300px">
+  <header style="border-bottom: 2px solid #2A1A24">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
+      <a href="Main.dc.html" aria-label="teach'u – beranda" style="display: flex"><img src="../assets/logo.png" alt="teach'u" style="height: 40px; width: auto; display: block"></a>
+      <label style="flex: 1 1 320px; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; background: #FFFFFF; border: 2px solid #2A1A24; border-radius: 8px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A1A24" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Cari tutor</span>
+        <input type="search" placeholder="Cari tutor, mapel, atau topik…" style="flex: 1; border: 0; outline: none; font: inherit; font-size: 16px; background: transparent; min-height: 44px">
+      </label>
+      <a href="Login.dc.html" style="padding: 13px 22px; background: #B8277E; color: #FFFFFF; box-shadow: 0 4px 0 #7A1450; border-radius: 16px; text-decoration: none; font-weight: 800">Masuk</a>
+    </div>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 32px 18px; display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+        <button onClick="{{ c.pick }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; border: 2px solid {{ c.bd }}; background: {{ c.bg }}; color: #2A1A24">{{ c.label }}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 44px 32px 64px; display: flex; flex-direction: column; gap: 26px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+      <div>
+        <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 40px; font-weight: 700">Tutor seumuranmu</h1>
+        <p style="margin: 6px 0 0; color: #5A4752; font-size: 17px">Semua tutor adalah pelajar yang sudah lulus materinya dengan nilai bagus.</p>
+      </div>
+      <span style="font-weight: 700; color: #5A4752">{{ count }} tutor</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px">
+      <sc-for list="{{ tutors }}" as="t" hint-placeholder-count="6">
+        <a href="Book.dc.html" class="card" style="border: 2px solid #2A1A24; border-radius: 6px; background: #FFFFFF; color: #2A1A24; text-decoration: none; display: flex; flex-direction: column">
+          <div style="height: 200px; background: {{ t.bg }}; border-bottom: 2px solid #2A1A24; display: flex; align-items: center; justify-content: center; font-weight: 800">[FOTO TUTOR]</div>
+          <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+            <strong style="font-family: Fredoka, sans-serif; font-size: 21px; font-weight: 600">{{ t.name }}</strong>
+            <span style="color: #4A3A44">{{ t.desc }}</span>
+            <span style="display: flex; flex-wrap: wrap; gap: 6px">
+              <sc-for list="{{ t.tags }}" as="g" hint-placeholder-count="2"><span style="font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: {{ g.bg }}">{{ g.label }}</span></sc-for>
+            </span>
+          </div>
+          <div style="padding: 12px 18px; border-top: 2px solid #2A1A24; display: flex; justify-content: space-between; align-items: center">
+            <span style="background: #EC64B8; color: #2A1A24; font-weight: 800; padding: 6px 20px 6px 10px; clip-path: polygon(0 0, 100% 0, 86% 50%, 100% 100%, 0 100%)">{{ t.price }}</span>
+            <span style="font-weight: 800; color: #A01F6C; text-decoration: underline">Lihat jadwal</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </main>
+
+  <footer style="border-top: 2px solid #2A1A24; background: #FFE4F2">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-weight: 700">
+      <span>Belum nemu tutor yang cocok? Chat kami, nanti dicarikan.</span>
+      <span style="display: flex; gap: 16px"><a href="https://wa.me/[NOMOR-WA]">WhatsApp</a><a href="https://instagram.com/[AKUN]">Instagram</a><a href="https://tiktok.com/@[AKUN]">TikTok</a></span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { f: 'Semua' }; }
+  renderVals() {
+    const T = { MTK: { label: 'Matematika', bg: '#FFC9C9' }, FIS: { label: 'Fisika', bg: '#C4E9FA' }, KIM: { label: 'Kimia', bg: '#D3F5B8' }, ING: { label: 'B. Inggris', bg: '#E9D3F5' } };
+    const all = [
+      { name: '[Nama Tutor 1]', desc: 'Kelas X–XI · Online & onsite', price: 'Rp 35rb+', bg: '#FFC9C9', s: ['MTK', 'FIS'] },
+      { name: '[Nama Tutor 2]', desc: 'Kelas X–XII · Online', price: 'Rp 40rb+', bg: '#D3F5B8', s: ['KIM'] },
+      { name: '[Nama Tutor 3]', desc: 'Kelas X · Onsite', price: 'Rp 35rb+', bg: '#E9D3F5', s: ['ING'] },
+      { name: '[Nama Tutor 4]', desc: 'Kelas XI–XII · Online', price: 'Rp 50rb+', bg: '#C4E9FA', s: ['FIS', 'MTK'] },
+      { name: '[Nama Tutor 5]', desc: 'Kelas X–XI · Online & onsite', price: 'Rp 45rb+', bg: '#FDF1A8', s: ['MTK'] },
+      { name: '[Nama Tutor 6]', desc: 'Kelas X–XII · Onsite', price: 'Rp 40rb+', bg: '#FFD9EC', s: ['ING', 'KIM'] }
+    ];
+    const f = this.state.f;
+    const list = all.filter((t) => f === 'Semua' || t.s.some((k) => T[k].label === f));
+    const labels = ['Semua', 'Matematika', 'Fisika', 'Kimia', 'B. Inggris'];
+    return {
+      count: list.length,
+      tutors: list.map((t) => ({ ...t, tags: t.s.map((k) => T[k]) })),
+      chips: labels.map((l) => ({ label: l, bg: l === f ? '#2A1A24' : 'transparent', bd: l === f ? '#2A1A24' : 'transparent', pick: () => this.setState({ f: l }) })).map((c) => ({ ...c, bg: c.label === f ? '#FFFFFF' : 'transparent' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

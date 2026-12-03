@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>teach'u – Landing page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF8EE}
+a{color:#A01F6C}a:hover{color:#7A1450}
+.floaty{animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.mascot-wiggle:hover{animation:wiggle .5s ease-in-out}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-8px) scale(.98,1.03)}}
+@keyframes wiggle{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #2A1A24; background: #FFF8EE">
+  <header style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+    <a href="Main.dc.html" aria-label="teach'u – beranda" style="display: flex"><img src="../assets/logo.png" alt="teach'u" style="height: 40px; width: auto; display: block"></a>
+    <nav style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center; font-size: 16px; font-weight: 700">
+      <a href="Tutors.dc.html" style="color: #4A3A44; text-decoration: none">Tutor kami</a>
+      <a href="#cara" style="color: #4A3A44; text-decoration: none">Cara kerja</a>
+      <a href="#harga" style="color: #4A3A44; text-decoration: none">Harga</a>
+      <a href="Resources.dc.html" style="color: #4A3A44; text-decoration: none">Bank soal</a>
+      <a href="Login.dc.html" style="padding: 12px 22px; background: #B8277E; color: #FFFFFF; box-shadow: 0 4px 0 #7A1450; border-radius: 16px; text-decoration: none">Masuk</a>
+    </nav>
+  </header>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
+      <span style="align-self: flex-start; background: #EDD33A; color: #2A1A24; font-size: 14px; font-weight: 800; padding: 8px 14px; border-radius: 999px; transform: rotate(-3deg)">Bimbel oleh pelajar, untuk pelajar</span>
+      <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 60px; font-weight: 700; line-height: 1.05">Belajar bareng tutor <span style="position: relative; white-space: nowrap; color: #B8277E">seumuranmu.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; bottom: -10px; width: 100%; height: 16px"><path d="M4 14 Q80 2 150 10 T296 6" fill="none" stroke="#EC64B8" stroke-width="6" stroke-linecap="round"></path></svg></span></h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #5A4752; max-width: 520px">Belajarnya santai, progresnya serius. Tutor sebaya yang ngerti cara kamu belajar, setiap sesi tercatat, dan nilai ujianmu kelihatan naiknya.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
+        <a href="Tutors.dc.html" style="padding: 15px 26px; background: #B8277E; color: #FFFFFF; box-shadow: 0 4px 0 #7A1450; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 17px">Cari tutor</a>
+        <a href="Dashboard.dc.html" style="padding: 15px 26px; background: #FFFFFF; color: #2A1A24; border: 2px solid #2A1A24; box-shadow: 0 4px 0 #2A1A24; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 17px">Lihat contoh dashboard</a>
+      </div>
+      <p style="margin: 0; font-size: 15px; color: #5A4752">Onsite atau online via Zoom / Google Meet · Rp 35.000 – Rp 80.000 per sesi</p>
+    </div>
+    <div style="flex: 1 1 380px; position: relative; min-height: 400px; display: flex; align-items: center; justify-content: center">
+      <div style="position: absolute; inset: 20px 30px; background: #FFE4F2; border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%"></div>
+      <img class="bob mascot-wiggle" src="../assets/mascot/mascot.png" alt="Maskot teach'u mengedip" style="width: 260px; height: auto; display: block;">
+      <span class="floaty" style="position: absolute; top: 34px; left: 10px; background: #6BD81E; color: #2A1A24; font-weight: 800; font-size: 15px; padding: 10px 14px; border-radius: 16px; border: 2px solid #2A1A24; transform: rotate(-6deg)">Nilai MTK +14!</span>
+      <span class="floaty" style="position: absolute; bottom: 44px; right: 0; background: #EDD33A; color: #2A1A24; font-weight: 800; font-size: 15px; padding: 10px 14px; border-radius: 16px; border: 2px solid #2A1A24; transform: rotate(5deg); animation-delay: .8s">PAS H-5, siap!</span>
+      <span class="floaty" style="position: absolute; bottom: 18px; left: 30px; background: #52BBEA; color: #2A1A24; font-weight: 800; font-size: 15px; padding: 10px 14px; border-radius: 16px; border: 2px solid #2A1A24; transform: rotate(-3deg); animation-delay: 1.6s">Streak 5 minggu</span>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 72px; display: flex; flex-direction: column; gap: 24px">
+    <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 38px; font-weight: 700">Mau belajar apa?</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+      <a href="Tutors.dc.html" style="position: relative; overflow: hidden; min-height: 130px; padding: 22px; border-radius: 24px; background: #EF4B4B; color: #2A1A24; text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end"><span style="position: absolute; right: -10px; top: -18px; font-family: Fredoka, sans-serif; font-size: 110px; font-weight: 700; color: #FF8A8A" aria-hidden="true">÷</span><strong style="position: relative; font-family: Fredoka, sans-serif; font-size: 26px">Matematika</strong><span style="position: relative; font-weight: 700">[jumlah] tutor</span></a>
+      <a href="Tutors.dc.html" style="position: relative; overflow: hidden; min-height: 130px; padding: 22px; border-radius: 24px; background: #52BBEA; color: #2A1A24; text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end"><span style="position: absolute; right: 0; top: -18px; font-family: Fredoka, sans-serif; font-size: 110px; font-weight: 700; color: #8ED6F5" aria-hidden="true">F</span><strong style="position: relative; font-family: Fredoka, sans-serif; font-size: 26px">Fisika</strong><span style="position: relative; font-weight: 700">[jumlah] tutor</span></a>
+      <a href="Tutors.dc.html" style="position: relative; overflow: hidden; min-height: 130px; padding: 22px; border-radius: 24px; background: #6BD81E; color: #2A1A24; text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end"><span style="position: absolute; right: 0; top: -18px; font-family: Fredoka, sans-serif; font-size: 100px; font-weight: 700; color: #A6EE6E" aria-hidden="true">H₂O</span><strong style="position: relative; font-family: Fredoka, sans-serif; font-size: 26px">Kimia</strong><span style="position: relative; font-weight: 700">[jumlah] tutor</span></a>
+      <a href="Tutors.dc.html" style="position: relative; overflow: hidden; min-height: 130px; padding: 22px; border-radius: 24px; background: #BE6FE0; color: #2A1A24; text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end"><span style="position: absolute; right: 0; top: -18px; font-family: Fredoka, sans-serif; font-size: 110px; font-weight: 700; color: #D8A4EE" aria-hidden="true">Aa</span><strong style="position: relative; font-family: Fredoka, sans-serif; font-size: 26px">B. Inggris</strong><span style="position: relative; font-weight: 700">[jumlah] tutor</span></a>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF; padding: 72px 32px; border-top: 2px solid #2A1A24; border-bottom: 2px solid #2A1A24">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+        <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 38px; font-weight: 700">Kenalan sama tutornya</h2>
+        <a href="Tutors.dc.html" style="font-weight: 800">Lihat semua tutor →</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+        <sc-for list="{{ tutors }}" as="t" hint-placeholder-count="3">
+          <a href="Book.dc.html" style="border: 2px solid #2A1A24; border-radius: 6px; background: #FFFFFF; color: #2A1A24; text-decoration: none; display: flex; flex-direction: column">
+            <div style="height: 180px; background: {{ t.bg }}; border-bottom: 2px solid #2A1A24; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #2A1A24">[FOTO TUTOR]</div>
+            <div style="padding: 18px; display: flex; flex-direction: column; gap: 6px">
+              <strong style="font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 600">{{ t.name }}</strong>
+              <span style="color: #5A4752">{{ t.desc }}</span>
+            </div>
+            <div style="padding: 14px 18px; border-top: 2px solid #2A1A24; display: flex; justify-content: space-between; align-items: center">
+              <span style="background: #EC64B8; color: #2A1A24; font-weight: 800; padding: 6px 18px 6px 10px; clip-path: polygon(0 0, 100% 0, 88% 50%, 100% 100%, 0 100%)">{{ t.price }}</span>
+              <span style="font-weight: 800; color: #A01F6C">Booking →</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="cara" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 28px">
+    <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 38px; font-weight: 700">Cara kerja</h2>
+    <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px">
+      <li style="background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="width: 44px; height: 44px; border-radius: 999px; background: #EF4B4B; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 700">1</span><strong style="font-size: 18px">Pilih tutor</strong><span style="color: #5A4752; line-height: 1.5">Lihat profil tutor, pilih mapel dan jadwal yang cocok.</span></li>
+      <li style="background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="width: 44px; height: 44px; border-radius: 999px; background: #EDD33A; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 700">2</span><strong style="font-size: 18px">Tutor bersiap</strong><span style="color: #5A4752; line-height: 1.5">Tutor mempelajari materimu dan bikin ringkasan.</span></li>
+      <li style="background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="width: 44px; height: 44px; border-radius: 999px; background: #52BBEA; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 700">3</span><strong style="font-size: 18px">Belajar bareng</strong><span style="color: #5A4752; line-height: 1.5">Onsite atau online via Zoom / Google Meet.</span></li>
+      <li style="background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="width: 44px; height: 44px; border-radius: 999px; background: #6BD81E; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 700">4</span><strong style="font-size: 18px">Pantau progres</strong><span style="color: #5A4752; line-height: 1.5">Nilai, catatan sesi, dan jadwal ujian masuk ke dashboard-mu.</span></li>
+    </ol>
+  </section>
+
+  <section id="harga" style="padding: 0 32px 72px">
+    <div style="max-width: 1200px; margin: 0 auto; background: #2A1A24; color: #FFFFFF; border-radius: 32px; padding: 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+      <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 38px; font-weight: 700">Harga ramah kantong pelajar</h2>
+        <p style="margin: 0; font-size: 18px; color: #F1DCCB; line-height: 1.6">Rp 35.000 – Rp 80.000 per sesi, tergantung mapel dan durasi. Dashboard, catatan sesi, kalender, dan bank soal sudah termasuk.</p>
+      </div>
+      <div style="flex: 0 1 340px; background: #FFF8EE; color: #2A1A24; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 15px; color: #5A4752; font-weight: 700">Mulai dari</span>
+        <span style="font-family: Fredoka, sans-serif; font-size: 46px; font-weight: 700">Rp 35.000<span style="font-size: 17px; color: #5A4752; font-weight: 600"> / sesi</span></span>
+        <a href="https://wa.me/[NOMOR-WA]" style="text-align: center; padding: 14px 20px; background: #B8277E; color: #FFFFFF; box-shadow: 0 4px 0 #7A1450; border-radius: 16px; text-decoration: none; font-weight: 800">Daftar via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: #FFE4F2; border-top: 2px solid #2A1A24; padding: 48px 32px 32px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between">
+        <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px">
+          <img src="../assets/logo.png" alt="teach'u" style="height: 44px; width: auto; align-self: flex-start">
+          <p style="margin: 0; color: #4A3A44; line-height: 1.6; max-width: 320px">Bimbel tutor sebaya. Seru belajarnya, disiplin progresnya.</p>
+        </div>
+        <nav aria-label="Jelajahi" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 10px">
+          <strong style="font-family: Fredoka, sans-serif; font-size: 18px">Jelajahi</strong>
+          <a href="Tutors.dc.html" style="color: #4A3A44">Tutor kami</a>
+          <a href="Resources.dc.html" style="color: #4A3A44">Bank soal</a>
+          <a href="#harga" style="color: #4A3A44">Harga</a>
+          <a href="Login.dc.html" style="color: #4A3A44">Masuk</a>
+        </nav>
+        <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px">
+          <strong style="font-family: Fredoka, sans-serif; font-size: 18px">Ngobrol sama kami</strong>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <a href="https://wa.me/[NOMOR-WA]" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #6BD81E; color: #2A1A24; border: 2px solid #2A1A24; box-shadow: 0 3px 0 #2A1A24; border-radius: 14px; text-decoration: none; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>WhatsApp</a>
+            <a href="https://instagram.com/[AKUN]" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #EC64B8; color: #2A1A24; border: 2px solid #2A1A24; box-shadow: 0 3px 0 #2A1A24; border-radius: 14px; text-decoration: none; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>Instagram</a>
+            <a href="https://tiktok.com/@[AKUN]" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #52BBEA; color: #2A1A24; border: 2px solid #2A1A24; box-shadow: 0 3px 0 #2A1A24; border-radius: 14px; text-decoration: none; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18a3 3 0 1 1 0-6v-0M9 18V4c1 2.5 3.5 4 6 4"></path><circle cx="9" cy="18" r="3"></circle></svg>TikTok</a>
+          </div>
+          <span style="color: #4A3A44">WA [NOMOR-WA] · IG [@akun] · TikTok [@akun]</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 20px; border-top: 2px dashed #E4A9CB; font-size: 14px; color: #4A3A44">
+        <span>© 2026 teach'u · Proyek Kokurikuler [NAMA KELOMPOK]</span>
+        <span>Dibuat dengan semangat oleh pelajar, untuk pelajar.</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      tutors: [
+        { name: '[Nama Tutor 1]', desc: 'Matematika & Fisika · Kelas X–XI', price: 'Rp 35rb+', bg: '#FFC9C9' },
+        { name: '[Nama Tutor 2]', desc: 'Kimia · Kelas X–XII', price: 'Rp 40rb+', bg: '#D3F5B8' },
+        { name: '[Nama Tutor 3]', desc: 'B. Inggris · Kelas X', price: 'Rp 35rb+', bg: '#E9D3F5' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

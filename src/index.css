@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-heading: 'Fredoka', sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --color-cream: #fff8ee;
+  --color-ink: #2a1a24;
+  --color-muted: #5a4752;
+  --color-line: #f1dccb;
+  --color-blush: #ffe4f2;
+  --color-primary: #b8277e;
+  --color-primary-dark: #7a1450;
+  --color-link: #a01f6c;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-8px) scale(0.98, 1.03); }
+}
+.bob { animation: bob 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}

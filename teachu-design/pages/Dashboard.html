@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>teach'u – Dashboard siswa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF8EE}
+a{color:#A01F6C}a:hover{color:#7A1450}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.mascot-wiggle:hover{animation:wiggle .5s ease-in-out}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-8px) scale(.98,1.03)}}
+@keyframes wiggle{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #2A1A24; background: #FFF8EE; display: flex; flex-wrap: wrap; min-height: 1700px">
+  <aside style="flex: 1 1 220px; background: #FFFFFF; border-right: 1px solid #F1DCCB; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+    <a href="Main.dc.html" aria-label="teach'u – beranda" style="padding: 0 14px 20px; display: flex; align-self: flex-start"><img src="../assets/logo.png" alt="teach'u" style="height: 34px; width: auto; display: block"></a>
+    <a href="Dashboard.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; background: #FFE4F2; color: #8E1F5F; font-weight: 600; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EC64B8; flex: 0 0 auto"></span>Dashboard</a>
+    <a href="Lessons.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EF4B4B; flex: 0 0 auto"></span>Riwayat sesi</a>
+    <a href="Calendar.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EDD33A; flex: 0 0 auto"></span>Kalender</a>
+    <a href="Resources.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #52BBEA; flex: 0 0 auto"></span>Bank materi &amp; soal</a>
+    <a href="Tutors.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #6BD81E; flex: 0 0 auto"></span>Cari tutor</a>
+    <a href="Tutor.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #BE6FE0; flex: 0 0 auto"></span>Panel tutor</a>
+    <div style="margin-top: 24px; padding: 14px; border-radius: 16px; background: #FFF8EE; font-size: 14px; display: flex; flex-direction: column; gap: 2px">
+      <strong>[Nama Siswa]</strong><span style="color: #5A4752">Kelas X · SMA [Nama]</span>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <section style="background: #FFFFFF; border: 2px solid #F1DCCB; border-radius: 28px; overflow: hidden">
+      <div style="position: relative; height: 170px; background: #BE6FE0; display: flex; align-items: flex-end; justify-content: center">
+        <span style="position: absolute; top: 22px; left: 26px; width: 18px; height: 18px; border-radius: 999px; background: #EDD33A"></span>
+        <span style="position: absolute; top: 60px; left: 70px; width: 12px; height: 12px; border-radius: 999px; background: #FFFFFF; opacity: .6"></span>
+        <span style="position: absolute; top: 30px; right: 60px; width: 22px; height: 12px; border-radius: 6px; background: #6BD81E; transform: rotate(25deg)"></span>
+        <img class="bob mascot-wiggle" src="../assets/mascot/mascot.png" alt="Avatar maskot teach'u" style="width: 140px; height: auto; display: block; margin-bottom: -6px;">
+      </div>
+      <div style="padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start">
+          <div>
+            <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 30px; font-weight: 700">Halo, [Nama Siswa]!</h1>
+            <p style="margin: 4px 0 0; color: #5A4752; font-weight: 600">@[username] · Kelas X · Gabung November 2026 <span style="color: #6E5A65; font-weight: 400">(data contoh)</span></p>
+          </div>
+          <a href="Tutors.dc.html" style="padding: 12px 20px; background: #FFFFFF; color: #A01F6C; border: 2px solid #F1DCCB; box-shadow: 0 4px 0 #F1DCCB; border-radius: 16px; text-decoration: none; font-weight: 800; letter-spacing: .5px">+ BOOKING SESI</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0">
+          <sc-for list="{{ stats }}" as="s" hint-placeholder-count="5">
+            <div style="padding: 4px 18px; border-left: 2px solid #F1DCCB; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-family: Fredoka, sans-serif; font-size: 28px; font-weight: 700">{{ s.value }}</span>
+              <span style="font-size: 14px; color: #5A4752; font-weight: 700">{{ s.label }}</span>
+              <span style="font-size: 13px; color: #2E7D0E; font-weight: 700">{{ s.note }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px">
+      <section style="flex: 2 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px">
+          <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 17px">Tren nilai kuis</h2>
+          <span style="font-size: 13px; color: #5A4752">6 minggu terakhir · semua mapel</span>
+        </div>
+        <svg viewBox="0 0 600 200" preserveAspectRatio="none" style="width: 100%; height: 220px" role="img" aria-label="Nilai kuis naik dari 62 ke 85 dalam 6 minggu">
+          <line x1="0" y1="40" x2="600" y2="40" stroke="#F7ECE2" vector-effect="non-scaling-stroke"></line>
+          <line x1="0" y1="100" x2="600" y2="100" stroke="#F7ECE2" vector-effect="non-scaling-stroke"></line>
+          <line x1="0" y1="160" x2="600" y2="160" stroke="#F7ECE2" vector-effect="non-scaling-stroke"></line>
+          <polyline points="20,152 132,128 244,140 356,104 468,88 580,60" fill="none" stroke="#B8277E" stroke-width="3" vector-effect="non-scaling-stroke"></polyline>
+        </svg>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); font-size: 12px; color: #5A4752; text-align: center">
+          <span>Mg 1 · 62</span><span>Mg 2 · 68</span><span>Mg 3 · 65</span><span>Mg 4 · 74</span><span>Mg 5 · 78</span><span>Mg 6 · 85</span>
+        </div>
+      </section>
+      <section style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 17px">Rata-rata per mapel</h2>
+        <sc-for list="{{ subjects }}" as="m" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{ m.name }}</span><strong>{{ m.score }}</strong></div>
+            <div style="height: 10px; background: #FFE4F2; border-radius: 999px"><div style="height: 10px; border-radius: 999px; background: #B8277E; width: {{ m.pct }}"></div></div>
+          </div>
+        </sc-for>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px">
+      <section style="flex: 2 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px">
+          <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 17px">Progres nilai ujian</h2>
+          <span style="font-size: 13px; color: #5A4752">UH · PTS · PAS · diinput tutor</span>
+        </div>
+        <sc-for list="{{ exams }}" as="e" hint-placeholder-count="5">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+            <div style="flex: 0 0 180px; display: flex; flex-direction: column; gap: 2px">
+              <strong style="font-size: 14px">{{ e.name }}</strong>
+              <span style="font-size: 12px; color: #5A4752">{{ e.subject }} · {{ e.date }}</span>
+            </div>
+            <div style="flex: 1 1 160px; height: 12px; background: #FFE4F2; border-radius: 999px"><div style="height: 12px; border-radius: 999px; background: #B8277E; width: {{ e.pct }}"></div></div>
+            <strong style="width: 32px; text-align: right">{{ e.score }}</strong>
+            <span style="width: 44px; font-size: 13px; font-weight: 600; color: {{ e.deltaColor }}">{{ e.delta }}</span>
+          </div>
+        </sc-for>
+        <p style="margin: 0; font-size: 13px; color: #5A4752; border-top: 1px solid #F7ECE2; padding-top: 12px">Matematika naik <strong style="color: #065F46">+21 poin</strong> dari UH 1 ke UH 2.</p>
+      </section>
+      <section style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 17px">Jadwal ujian</h2>
+        <sc-for list="{{ upcoming }}" as="u" hint-placeholder-count="4">
+          <div style="display: flex; gap: 12px; align-items: center">
+            <div style="flex: 0 0 52px; height: 52px; border-radius: 16px; background: #FFE4F2; color: #8E1F5F; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1">
+              <strong style="font-size: 18px">{{ u.day }}</strong><span style="font-size: 11px">{{ u.month }}</span>
+            </div>
+            <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <strong style="font-size: 14px">{{ u.title }}</strong>
+              <span style="font-size: 12px; color: #5A4752">{{ u.scope }}</span>
+            </div>
+            <span style="font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: {{ u.badgeBg }}; color: #2A1A24">{{ u.countdown }}</span>
+          </div>
+        </sc-for>
+        <a href="Calendar.dc.html" style="font-size: 14px; font-weight: 600">Lihat di kalender</a>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px">
+      <section style="flex: 2 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
+          <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 17px">Sesi terakhir</h2>
+          <a href="Lessons.dc.html" style="font-size: 14px">Lihat semua</a>
+        </div>
+        <sc-for list="{{ recent }}" as="r" hint-placeholder-count="4">
+          <a href="Lessons.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #F7ECE2; color: #2A1A24; text-decoration: none">
+            <span style="flex: 0 0 auto; font-size: 12px; font-weight: 600; background: #FDE68A; padding: 4px 10px; border-radius: 999px">{{ r.subject }}</span>
+            <span style="flex: 1 1 auto; min-width: 0">{{ r.topic }}</span>
+            <span style="font-size: 13px; color: #5A4752">{{ r.date }}</span>
+            <strong style="width: 32px; text-align: right">{{ r.score }}</strong>
+          </a>
+        </sc-for>
+      </section>
+      <section style="flex: 1 1 280px; min-width: 0; background: #2A1A24; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 13px; color: #E4CDBC">Sesi berikutnya</span>
+        <strong style="font-size: 20px">Fisika · Hukum Newton</strong>
+        <span style="color: #E4CDBC; font-size: 15px">Sabtu, 6 Des · 15.00–16.30<br>Online via Google Meet · Tutor [Nama]</span>
+        <a href="#" style="margin-top: auto; text-align: center; padding: 12px; background: #FFFFFF; color: #2A1A24; border-radius: 14px; text-decoration: none; font-weight: 600">Gabung sesi</a>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      stats: [
+        { label: 'Rata-rata nilai', value: '78', note: '+9 dari bulan lalu' },
+        { label: 'Sesi selesai', value: '12', note: '3 minggu ini' },
+        { label: 'Jam belajar', value: '18 j', note: 'Target 20 j' },
+        { label: 'Streak', value: '5 mgg', note: 'Tidak bolong' },
+        { label: 'Ujian terdekat', value: 'H-5', note: 'PAS Matematika' }
+      ],
+      exams: [
+        { name: 'UH 1', subject: 'Matematika', date: 'Sep', score: 64, pct: '64%', delta: '—', deltaColor: '#5A4752' },
+        { name: 'PTS Ganjil', subject: 'Matematika', date: 'Okt', score: 78, pct: '78%', delta: '+14', deltaColor: '#065F46' },
+        { name: 'UH 2', subject: 'Matematika', date: 'Nov', score: 85, pct: '85%', delta: '+7', deltaColor: '#065F46' },
+        { name: 'PTS Ganjil', subject: 'Fisika', date: 'Okt', score: 70, pct: '70%', delta: '—', deltaColor: '#5A4752' },
+        { name: 'UH 2', subject: 'Fisika', date: 'Nov', score: 76, pct: '76%', delta: '+6', deltaColor: '#065F46' }
+      ],
+      upcoming: [
+        { day: '8', month: 'Des', title: 'PAS Matematika', scope: 'Fungsi & persamaan kuadrat', countdown: 'H-5', badgeBg: '#FDE68A' },
+        { day: '10', month: 'Des', title: 'PAS Fisika', scope: 'GLB, GLBB, Hukum Newton', countdown: 'H-7', badgeBg: '#FDE68A' },
+        { day: '12', month: 'Des', title: 'PAS Kimia', scope: 'Struktur atom & konfigurasi', countdown: 'H-9', badgeBg: '#F7ECE2' },
+        { day: '15', month: 'Des', title: 'PAS B. Inggris', scope: 'Report & recount text', countdown: 'H-12', badgeBg: '#F7ECE2' }
+      ],
+      subjects: [
+        { name: 'Matematika', score: 85, pct: '85%' },
+        { name: 'Fisika', score: 76, pct: '76%' },
+        { name: 'Kimia', score: 72, pct: '72%' },
+        { name: 'B. Inggris', score: 81, pct: '81%' }
+      ],
+      recent: [
+        { subject: 'MTK', topic: 'Fungsi kuadrat & grafik', date: '2 Des', score: 85 },
+        { subject: 'FIS', topic: 'Gerak lurus berubah beraturan', date: '29 Nov', score: 78 },
+        { subject: 'KIM', topic: 'Konfigurasi elektron', date: '27 Nov', score: 72 },
+        { subject: 'ING', topic: 'Report text', date: '25 Nov', score: 81 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

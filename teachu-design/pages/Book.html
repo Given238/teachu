@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>teach'u – Booking tutor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF8EE}
+a{color:#A01F6C}a:hover{color:#7A1450}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #2A1A24; background: #FFF8EE; min-height: 1200px">
+  <header style="border-bottom: 2px solid #2A1A24">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between">
+      <a href="Main.dc.html" aria-label="teach'u – beranda" style="display: flex"><img src="../assets/logo.png" alt="teach'u" style="height: 40px; width: auto; display: block"></a>
+      <a href="Tutors.dc.html" style="font-weight: 800">← Semua tutor</a>
+    </div>
+  </header>
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+    <article style="flex: 3 1 520px; min-width: 0; border: 2px solid #2A1A24; border-radius: 6px; background: #FFFFFF">
+      <div style="height: 320px; background: #FFC9C9; border-bottom: 2px solid #2A1A24; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">[FOTO TUTOR, sedang mengajar]</div>
+      <div style="padding: 28px; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 38px; font-weight: 700">[Nama Tutor 1]</h1>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+            <span style="font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #FFC9C9">Matematika</span>
+            <span style="font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #C4E9FA">Fisika</span>
+            <span style="color: #5A4752; font-weight: 700">· Kelas X–XI · Online &amp; onsite</span>
+          </div>
+        </div>
+        <section style="border-top: 2px solid #2A1A24; padding-top: 18px; display: flex; flex-direction: column; gap: 8px">
+          <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 600">Tentang aku</h2>
+          <p style="margin: 0; line-height: 1.7; color: #4A3A44">[Tulis 2–3 kalimat dengan gaya bicaramu sendiri: kamu kuliah/sekolah di mana, kenapa suka mapel ini, dan cara kamu mengajar. Contoh: "Aku suka bikin rumus kelihatan masuk akal, bukan cuma dihafal."]</p>
+        </section>
+        <section style="border-top: 2px solid #2A1A24; padding-top: 18px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 600">Yang kamu dapat tiap sesi</h2>
+          <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px">
+            <li style="padding: 14px; border-radius: 16px; background: #FFF8EE; font-weight: 700">Ringkasan materi (PDF)</li>
+            <li style="padding: 14px; border-radius: 16px; background: #FFF8EE; font-weight: 700">Latihan soal + pembahasan</li>
+            <li style="padding: 14px; border-radius: 16px; background: #FFF8EE; font-weight: 700">Nilai &amp; catatan di dashboard</li>
+            <li style="padding: 14px; border-radius: 16px; background: #FFF8EE; font-weight: 700">Pengingat jadwal ujian</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <aside style="flex: 2 1 340px; min-width: 0; border: 2px solid #2A1A24; border-radius: 6px; background: #FFFFFF; box-shadow: 6px 6px 0 #2A1A24; display: flex; flex-direction: column">
+      <div style="padding: 22px; border-bottom: 2px solid #2A1A24; display: flex; flex-direction: column; gap: 6px">
+        <span style="align-self: flex-start; background: #EC64B8; font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 700; padding: 6px 28px 6px 12px; clip-path: polygon(0 0, 100% 0, 88% 50%, 100% 100%, 0 100%)">{{ price }}</span>
+        <span style="color: #5A4752; font-weight: 700">{{ priceNote }}</span>
+      </div>
+      <div style="padding: 22px; display: flex; flex-direction: column; gap: 18px">
+        <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <legend style="font-weight: 800; margin-bottom: 8px">Paket</legend>
+          <sc-for list="{{ packs }}" as="k" hint-placeholder-count="2">
+            <button type="button" onClick="{{ k.pick }}" style="min-height: 52px; padding: 0 16px; text-align: left; border-radius: 14px; font: inherit; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border: 2px solid {{ k.bd }}; background: {{ k.bg }}; color: #2A1A24"><span>{{ k.label }}</span><span>{{ k.price }}</span></button>
+          </sc-for>
+        </fieldset>
+        <fieldset style="border: 0; padding: 0; margin: 0">
+          <legend style="font-weight: 800; margin-bottom: 8px">Mode</legend>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+              <button type="button" onClick="{{ m.pick }}" style="min-height: 46px; border-radius: 999px; font: inherit; font-weight: 800; cursor: pointer; border: 2px solid #2A1A24; background: {{ m.bg }}; color: {{ m.fg }}">{{ m.label }}</button>
+            </sc-for>
+          </div>
+        </fieldset>
+        <fieldset style="border: 0; padding: 0; margin: 0">
+          <legend style="font-weight: 800; margin-bottom: 8px">Pilih jadwal</legend>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{ slots }}" as="s" hint-placeholder-count="6">
+              <button type="button" onClick="{{ s.pick }}" style="min-height: 56px; border-radius: 14px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; border: 2px solid {{ s.bd }}; background: {{ s.bg }}; color: #2A1A24"><strong>{{ s.day }}</strong><span style="font-size: 14px">{{ s.time }}</span></button>
+            </sc-for>
+          </div>
+        </fieldset>
+        <a href="https://wa.me/[NOMOR-WA]" style="text-align: center; padding: 16px; background: #B8277E; color: #FFFFFF; box-shadow: 0 4px 0 #7A1450; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 17px">Booking {{ summary }}</a>
+        <span style="font-size: 14px; color: #5A4752; text-align: center">Konfirmasi &amp; pembayaran lewat WhatsApp. Reschedule gratis sampai H-1.</span>
+      </div>
+    </aside>
+  </main>
+
+  <footer style="border-top: 2px solid #2A1A24; background: #FFE4F2">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-weight: 700">
+      <span>Ada pertanyaan sebelum booking? Chat aja dulu.</span>
+      <span style="display: flex; gap: 16px"><a href="https://wa.me/[NOMOR-WA]">WhatsApp</a><a href="https://instagram.com/[AKUN]">Instagram</a><a href="https://tiktok.com/@[AKUN]">TikTok</a></span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pack: 0, mode: 'Online', slot: 1 }; }
+  renderVals() {
+    const P = [
+      { label: '1 sesi · 90 menit', price: 'Rp 35.000', note: 'per sesi' },
+      { label: 'Paket 4 sesi', price: '[HARGA PAKET]', note: 'untuk 4 sesi, berlaku 1 bulan' }
+    ];
+    const S = [
+      { day: 'Sab, 6 Des', time: '13.00' }, { day: 'Sab, 6 Des', time: '15.00' },
+      { day: 'Sen, 8 Des', time: '16.00' }, { day: 'Sel, 9 Des', time: '16.00' },
+      { day: 'Kam, 11 Des', time: '19.00' }, { day: 'Sab, 13 Des', time: '10.00' }
+    ];
+    const st = this.state;
+    return {
+      price: P[st.pack].price, priceNote: P[st.pack].note,
+      packs: P.map((k, i) => ({ ...k, bg: i === st.pack ? '#FFE4F2' : '#FFFFFF', bd: i === st.pack ? '#B8277E' : '#F1DCCB', pick: () => this.setState({ pack: i }) })),
+      modes: ['Online', 'Onsite'].map((m) => ({ label: m, bg: m === st.mode ? '#2A1A24' : '#FFFFFF', fg: m === st.mode ? '#FFFFFF' : '#2A1A24', pick: () => this.setState({ mode: m }) })),
+      slots: S.map((s, i) => ({ ...s, bg: i === st.slot ? '#EDD33A' : '#FFFFFF', bd: i === st.slot ? '#2A1A24' : '#F1DCCB', pick: () => this.setState({ slot: i }) })),
+      summary: S[st.slot].day + ' · ' + S[st.slot].time + ' · ' + st.mode
+    };
+  }
+}
+</script>
+</body>
+</html>

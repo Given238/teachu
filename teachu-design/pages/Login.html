@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>teach'u – Masuk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF8EE}
+a{color:#B8277E}a:hover{color:#7A1450}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.mascot-wiggle:hover{animation:wiggle .5s ease-in-out}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-8px) scale(.98,1.03)}}
+@keyframes wiggle{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #2A1A24; background: #FFF8EE; min-height: 800px; display: flex; align-items: center; justify-content: center; padding: 48px 20px; box-sizing: border-box">
+  <div style="width: 100%; max-width: 420px; background: #FFFFFF; border: 2px solid #2A1A24; border-radius: 28px; padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 20px 40px rgba(17,24,39,0.06)">
+    <a href="Main.dc.html" aria-label="teach'u – beranda" style="display: flex; align-self: flex-start"><img src="../assets/logo.png" alt="teach'u" style="height: 40px; width: auto; display: block"></a>
+    <div style="display: flex; align-items: center; gap: 14px">
+        <img class="bob mascot-wiggle" src="../assets/mascot/mascot.png" alt="Maskot teach'u menyapa" style="width: 84px; height: auto; display: block; flex: 0 0 auto;">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 26px">Halo lagi!</h1>
+      <p style="margin: 0; color: #5A4752; font-size: 15px">Pilih peranmu dulu.</p>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: #F7ECE2; padding: 4px; border-radius: 16px">
+      <button onClick="{{ pickStudent }}" style="min-height: 44px; border: 0; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; background: {{ studentBg }}; color: {{ studentFg }}">Siswa</button>
+      <button onClick="{{ pickTutor }}" style="min-height: 44px; border: 0; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; background: {{ tutorBg }}; color: {{ tutorFg }}">Tutor</button>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Email
+      <input type="email" placeholder="nama@email.com" style="min-height: 44px; padding: 0 14px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Kata sandi
+      <input type="password" placeholder="••••••••" style="min-height: 44px; padding: 0 14px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400">
+    </label>
+    <a href="{{ target }}" style="text-align: center; padding: 14px 20px; background: #B8277E; color: #FFFFFF; box-shadow: 0 4px 0 #7A1450; border-radius: 16px; text-decoration: none; font-weight: 600">{{ cta }}</a>
+    <p style="margin: 0; font-size: 14px; color: #5A4752; text-align: center">Belum punya akun? Akun dibuatkan tutor setelah kamu <a href="Main.dc.html#harga">mendaftar</a>.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { role: 'siswa' }; }
+  renderVals() {
+    const s = this.state.role === 'siswa';
+    return {
+      pickStudent: () => this.setState({ role: 'siswa' }),
+      pickTutor: () => this.setState({ role: 'tutor' }),
+      studentBg: s ? '#FFFFFF' : 'transparent', studentFg: s ? '#2A1A24' : '#5A4752',
+      tutorBg: s ? 'transparent' : '#FFFFFF', tutorFg: s ? '#5A4752' : '#2A1A24',
+      target: s ? 'Dashboard.dc.html' : 'Tutor.dc.html',
+      cta: s ? 'Masuk sebagai siswa' : 'Masuk sebagai tutor'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>teach'u – Bank materi &amp; soal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF8EE}
+a{color:#B8277E}a:hover{color:#7A1450}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #2A1A24; background: #FFF8EE; display: flex; flex-wrap: wrap; min-height: 1000px">
+  <aside style="flex: 1 1 220px; background: #FFFFFF; border-right: 1px solid #F1DCCB; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+    <a href="Main.dc.html" aria-label="teach'u – beranda" style="padding: 0 14px 20px; display: flex; align-self: flex-start"><img src="../assets/logo.png" alt="teach'u" style="height: 34px; width: auto; display: block"></a>
+    <a href="Dashboard.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EC64B8; flex: 0 0 auto"></span>Dashboard</a>
+    <a href="Lessons.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EF4B4B; flex: 0 0 auto"></span>Riwayat sesi</a>
+    <a href="Calendar.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EDD33A; flex: 0 0 auto"></span>Kalender</a>
+    <a href="Resources.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; background: #FFE4F2; color: #8E1F5F; font-weight: 600; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #52BBEA; flex: 0 0 auto"></span>Bank materi &amp; soal</a>
+    <a href="Tutors.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #6BD81E; flex: 0 0 auto"></span>Cari tutor</a>
+    <a href="Tutor.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #BE6FE0; flex: 0 0 auto"></span>Panel tutor</a>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div>
+      <h1 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 28px">Bank materi &amp; soal</h1>
+      <p style="margin: 6px 0 0; color: #5A4752">Semua PDF materi, past paper, dan latihan soal di satu tempat.</p>
+    </div>
+
+    <div role="tablist" style="display: flex; flex-wrap: wrap; gap: 10px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button role="tab" onClick="{{ t.pick }}" style="min-height: 44px; padding: 0 22px; border: 2px solid #2A1A24; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }} ({{ t.count }})</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <label style="flex: 3 1 260px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #4A3A44">Cari
+        <input type="search" placeholder="Cari judul atau topik…" style="min-height: 44px; padding: 0 14px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400">
+      </label>
+      <label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #4A3A44">Mapel
+        <select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Semua mapel</option><option>Matematika</option><option>Fisika</option><option>Kimia</option><option>B. Inggris</option></select>
+      </label>
+      <label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #4A3A44">Kelas
+        <select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Semua kelas</option><option>X</option><option>XI</option><option>XII</option></select>
+      </label>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
+      <sc-for list="{{ items }}" as="f" hint-placeholder-count="6">
+        <div style="position: relative; overflow: hidden; background: {{ f.bg }}; border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 10px; transform: rotate({{ f.tilt }})"><span aria-hidden="true" style="position: absolute; right: -24px; top: -24px; width: 110px; height: 110px; border-radius: 999px; background: #FFFFFF; opacity: .25"></span>
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <span style="font-size: 12px; font-weight: 700; color: #2A1A24; background: #FFFFFF; padding: 4px 8px; border-radius: 6px">PDF</span>
+            <span style="font-size: 12px; color: #2A1A24; font-weight: 700">{{ f.size }}</span>
+          </div>
+          <strong style="font-size: 16px; line-height: 1.4">{{ f.title }}</strong>
+          <span style="font-size: 13px; color: #2A1A24; font-weight: 700">{{ f.subject }} · Kelas {{ f.grade }} · {{ f.meta }}</span>
+          <div style="display: flex; gap: 8px; margin-top: auto">
+            <a href="#" style="flex: 1 1 0; text-align: center; padding: 10px; background: #2A1A24; color: #FFFFFF; border-radius: 999px; text-decoration: none; font-weight: 800; font-size: 14px">Buka</a>
+            <a href="#" style="flex: 1 1 0; text-align: center; padding: 10px; background: #FFFFFF; color: #2A1A24; border-radius: 999px; text-decoration: none; font-weight: 800; font-size: 14px">Unduh</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'materi' }; }
+  renderVals() {
+    const bank = {
+      materi: [
+        { title: 'Ringkasan Fungsi Kuadrat', subject: 'Matematika', grade: 'X', meta: 'Dari sesi 2 Des', size: '1,2 MB' },
+        { title: 'Rumus Cepat GLBB', subject: 'Fisika', grade: 'X', meta: 'Dari sesi 29 Nov', size: '0,8 MB' },
+        { title: 'Peta Konsep Konfigurasi Elektron', subject: 'Kimia', grade: 'X', meta: 'Dari sesi 27 Nov', size: '0,6 MB' },
+        { title: 'Struktur Report Text', subject: 'B. Inggris', grade: 'X', meta: 'Dari sesi 25 Nov', size: '0,4 MB' },
+        { title: 'Persamaan Kuadrat Lengkap', subject: 'Matematika', grade: 'X', meta: 'Dari sesi 22 Nov', size: '1,5 MB' },
+        { title: 'Hukum Newton (pengantar)', subject: 'Fisika', grade: 'X', meta: 'Materi minggu depan', size: '0,9 MB' }
+      ],
+      past: [
+        { title: 'PTS Ganjil Matematika 2025', subject: 'Matematika', grade: 'X', meta: '+ kunci jawaban', size: '2,1 MB' },
+        { title: 'PAS Ganjil Fisika 2025', subject: 'Fisika', grade: 'X', meta: '+ pembahasan', size: '1,8 MB' },
+        { title: 'PTS Ganjil Kimia 2025', subject: 'Kimia', grade: 'X', meta: 'Soal saja', size: '1,1 MB' }
+      ],
+      latihan: [
+        { title: '20 Soal Fungsi Kuadrat', subject: 'Matematika', grade: 'X', meta: 'Sedang', size: '0,7 MB' },
+        { title: '15 Soal Cerita GLBB', subject: 'Fisika', grade: 'X', meta: 'Sulit', size: '0,5 MB' },
+        { title: 'Latihan Konfigurasi Elektron', subject: 'Kimia', grade: 'X', meta: 'Mudah', size: '0,3 MB' },
+        { title: 'Reading Practice: Report Text', subject: 'B. Inggris', grade: 'X', meta: 'Sedang', size: '0,4 MB' }
+      ]
+    };
+    const labels = { materi: 'Materi PDF', past: 'Past paper', latihan: 'Latihan soal' };
+    const cur = this.state.tab;
+    const col = { 'Matematika': '#EF4B4B', 'Fisika': '#52BBEA', 'Kimia': '#6BD81E', 'B. Inggris': '#BE6FE0' };
+    const tilts = ['-1deg', '0.6deg', '0deg', '-0.5deg', '1deg', '0deg'];
+    return {
+      items: bank[cur].map((f, i) => ({ ...f, bg: col[f.subject], tilt: tilts[i % 6] })),
+      tabs: Object.keys(labels).map((k) => ({ label: labels[k], count: bank[k].length, bg: k === cur ? '#2A1A24' : '#FFFFFF', fg: k === cur ? '#FFFFFF' : '#2A1A24', pick: () => this.setState({ tab: k }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

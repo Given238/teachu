@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>teach'u – Kalender</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF8EE}
+a{color:#B8277E}a:hover{color:#7A1450}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #2A1A24; background: #FFF8EE; display: flex; flex-wrap: wrap; min-height: 1300px">
+  <aside style="flex: 1 1 220px; background: #FFFFFF; border-right: 1px solid #F1DCCB; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+    <a href="Main.dc.html" aria-label="teach'u – beranda" style="padding: 0 14px 20px; display: flex; align-self: flex-start"><img src="../assets/logo.png" alt="teach'u" style="height: 34px; width: auto; display: block"></a>
+    <a href="Dashboard.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EC64B8; flex: 0 0 auto"></span>Dashboard</a>
+    <a href="Lessons.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EF4B4B; flex: 0 0 auto"></span>Riwayat sesi</a>
+    <a href="Calendar.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; background: #FFE4F2; color: #8E1F5F; font-weight: 600; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EDD33A; flex: 0 0 auto"></span>Kalender</a>
+    <a href="Resources.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #52BBEA; flex: 0 0 auto"></span>Bank materi &amp; soal</a>
+    <a href="Tutors.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #6BD81E; flex: 0 0 auto"></span>Cari tutor</a>
+    <a href="Tutor.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #BE6FE0; flex: 0 0 auto"></span>Panel tutor</a>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end">
+      <div>
+        <h1 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 28px">Kalender</h1>
+        <p style="margin: 6px 0 0; color: #5A4752">{{ subtitle }}</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: #F1DCCB; padding: 4px; border-radius: 16px">
+        <button onClick="{{ pickStudent }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; background: {{ sBg }}; color: #2A1A24">Tampilan siswa</button>
+        <button onClick="{{ pickTutor }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; background: {{ tBg }}; color: #2A1A24">Tampilan tutor</button>
+      </div>
+    </div>
+
+    <section style="background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <button type="button" aria-label="Bulan sebelumnya" style="width: 44px; height: 44px; border: 1px solid #E4CDBC; background: #FFFFFF; border-radius: 14px; cursor: pointer; font: inherit">‹</button>
+          <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 20px; min-width: 160px; text-align: center">Desember 2026</h2>
+          <button type="button" aria-label="Bulan berikutnya" style="width: 44px; height: 44px; border: 1px solid #E4CDBC; background: #FFFFFF; border-radius: 14px; cursor: pointer; font: inherit">›</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #4A3A44">
+          <span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 4px; background: #FFC9E6"></span>Sesi les</span>
+          <span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 4px; background: #FDE68A"></span>Ujian</span>
+          <span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 4px; border: 2px solid #B8277E; box-sizing: border-box"></span>Hari ini</span>
+        </div>
+      </div>
+      <div style="overflow-x: auto">
+        <div style="min-width: 640px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{ weekdays }}" as="w" hint-placeholder-count="7">
+            <div style="font-size: 12px; font-weight: 600; color: #5A4752; padding: 4px 6px">{{ w }}</div>
+          </sc-for>
+          <sc-for list="{{ cells }}" as="d" hint-placeholder-count="35">
+            <div style="min-height: 112px; border-radius: 14px; padding: 6px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; background: {{ d.bg }}; border: 2px solid {{ d.bd }}">
+              <span style="font-size: 13px; font-weight: 600; color: {{ d.fg }}">{{ d.num }}</span>
+              <sc-for list="{{ d.events }}" as="ev" hint-placeholder-count="1">
+                <span style="font-size: 11px; line-height: 1.3; font-weight: 600; padding: 3px 6px; border-radius: 6px; background: {{ ev.bg }}; color: #2A1A24; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ ev.label }}</span>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <section style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+        <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0 0 8px; font-size: 17px">Agenda 7 hari ke depan</h2>
+        <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="5">
+          <div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #F7ECE2">
+            <span style="flex: 0 0 64px; font-size: 13px; color: #5A4752">{{ a.when }}</span>
+            <span style="flex: 0 0 auto; width: 10px; height: 10px; border-radius: 999px; background: {{ a.dot }}"></span>
+            <span style="flex: 1 1 auto; min-width: 0; font-size: 14px"><strong>{{ a.title }}</strong><br><span style="color: #5A4752">{{ a.detail }}</span></span>
+          </div>
+        </sc-for>
+      </section>
+
+      <sc-if value="{{ isTutor }}" hint-placeholder-val="{{ false }}">
+        <form style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 22px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 17px">Tambah ke kalender</h2>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Jenis<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Sesi les</option><option>Ujian</option></select></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Siswa<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>[Siswa 1]</option><option>[Siswa 2]</option><option>[Siswa 3]</option></select></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Tanggal<input type="date" style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400"></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Jam<input type="time" style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400"></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Mapel<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Matematika</option><option>Fisika</option><option>Kimia</option><option>B. Inggris</option></select></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Mode<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Online</option><option>Onsite</option></select></label>
+          </div>
+          <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 22px; border: 0; border-radius: 14px; background: #B8277E; color: #FFFFFF; box-shadow: 0 4px 0 #7A1450; font: inherit; font-weight: 600; cursor: pointer">Simpan jadwal</button>
+        </form>
+      </sc-if>
+      <sc-if value="{{ isStudent }}" hint-placeholder-val="{{ true }}">
+        <section style="flex: 1 1 320px; min-width: 0; background: #2A1A24; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; color: #E4CDBC">Butuh ganti jadwal?</span>
+          <strong style="font-size: 18px">Jadwal diatur oleh tutormu</strong>
+          <span style="color: #E4CDBC; font-size: 15px; line-height: 1.5">Minta reschedule minimal H-1 lewat WhatsApp. Ujian dari sekolah juga bisa kamu kabarkan ke tutor supaya masuk ke kalender.</span>
+          <a href="https://wa.me/[NOMOR-WA]" style="align-self: flex-start; margin-top: 4px; padding: 12px 18px; background: #FFFFFF; color: #2A1A24; border-radius: 14px; text-decoration: none; font-weight: 600">Chat tutor</a>
+        </section>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { role: 'siswa' }; }
+  renderVals() {
+    const tutor = this.state.role === 'tutor';
+    const S = '#FFC9E6', E = '#FDE68A';
+    const mine = {
+      2: [{ label: 'MTK 16.00', bg: S }], 6: [{ label: 'FIS 15.00', bg: S }], 8: [{ label: 'PAS MTK', bg: E }],
+      9: [{ label: 'FIS 16.00', bg: S }], 10: [{ label: 'PAS FIS', bg: E }], 12: [{ label: 'PAS KIM', bg: E }],
+      13: [{ label: 'ING 10.00', bg: S }], 15: [{ label: 'PAS ING', bg: E }], 20: [{ label: 'MTK 10.00', bg: S }]
+    };
+    const others = {
+      4: [{ label: 'KIM · Siswa 2', bg: S }], 7: [{ label: 'ING · Siswa 3', bg: S }],
+      11: [{ label: 'KIM · Siswa 2', bg: S }], 14: [{ label: 'UH KIM · Siswa 2', bg: E }]
+    };
+    const cells = [];
+    for (let i = 0; i < 35; i++) {
+      const n = i - 1; // Dec 1 2026 = Tuesday; grid starts Monday 30 Nov
+      const inMonth = n >= 1 && n <= 31;
+      const num = inMonth ? n : (n < 1 ? 30 : n - 31);
+      let events = inMonth ? (mine[n] || []) : [];
+      if (tutor && inMonth && others[n]) events = events.concat(others[n]);
+      if (tutor) events = events.map((e) => e.label.indexOf('Siswa') > -1 ? e : { ...e, label: e.label + ' · Siswa 1' });
+      const today = n === 3;
+      cells.push({ num, events, bg: inMonth ? '#FFFFFF' : '#FBF3EA', fg: inMonth ? '#2A1A24' : '#C9AE9C', bd: today ? '#B8277E' : '#F7ECE2' });
+    }
+    const agendaS = [
+      { when: 'Sab 6', title: 'Sesi Fisika · Hukum Newton', detail: '15.00–16.30 · Online', dot: '#B8277E' },
+      { when: 'Sen 8', title: 'PAS Matematika', detail: 'Fungsi & persamaan kuadrat', dot: '#D97706' },
+      { when: 'Sel 9', title: 'Sesi Fisika · Review PAS', detail: '16.00–17.30 · Onsite', dot: '#B8277E' },
+      { when: 'Rab 10', title: 'PAS Fisika', detail: 'GLB, GLBB, Hukum Newton', dot: '#D97706' }
+    ];
+    const agendaT = [
+      { when: 'Kam 4', title: 'Sesi Kimia · [Siswa 2]', detail: '16.00–17.30 · Online', dot: '#B8277E' },
+      { when: 'Sab 6', title: 'Sesi Fisika · [Siswa 1]', detail: '15.00–16.30 · Online', dot: '#B8277E' },
+      { when: 'Min 7', title: 'Sesi B. Inggris · [Siswa 3]', detail: '10.00–11.30 · Onsite', dot: '#B8277E' },
+      { when: 'Sen 8', title: 'PAS Matematika · [Siswa 1]', detail: 'Ingatkan siswa H-1', dot: '#D97706' },
+      { when: 'Sel 9', title: 'Sesi Fisika · [Siswa 1]', detail: '16.00–17.30 · Onsite', dot: '#B8277E' }
+    ];
+    return {
+      weekdays: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+      cells,
+      agenda: tutor ? agendaT : agendaS,
+      isTutor: tutor, isStudent: !tutor,
+      subtitle: tutor ? 'Semua sesi dan ujian siswamu dalam satu bulan.' : 'Jadwal les dan ujianmu bulan ini.',
+      sBg: tutor ? 'transparent' : '#FFFFFF', tBg: tutor ? '#FFFFFF' : 'transparent',
+      pickStudent: () => this.setState({ role: 'siswa' }),
+      pickTutor: () => this.setState({ role: 'tutor' })
+    };
+  }
+}
+</script>
+</body>
+</html>

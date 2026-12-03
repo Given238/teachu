@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>teach'u – Riwayat sesi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF8EE}
+a{color:#B8277E}a:hover{color:#7A1450}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #2A1A24; background: #FFF8EE; display: flex; flex-wrap: wrap; min-height: 1000px">
+  <aside style="flex: 1 1 220px; background: #FFFFFF; border-right: 1px solid #F1DCCB; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+    <a href="Main.dc.html" aria-label="teach'u – beranda" style="padding: 0 14px 20px; display: flex; align-self: flex-start"><img src="../assets/logo.png" alt="teach'u" style="height: 34px; width: auto; display: block"></a>
+    <a href="Dashboard.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EC64B8; flex: 0 0 auto"></span>Dashboard</a>
+    <a href="Lessons.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; background: #FFE4F2; color: #8E1F5F; font-weight: 600; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EF4B4B; flex: 0 0 auto"></span>Riwayat sesi</a>
+    <a href="Calendar.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EDD33A; flex: 0 0 auto"></span>Kalender</a>
+    <a href="Resources.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #52BBEA; flex: 0 0 auto"></span>Bank materi &amp; soal</a>
+    <a href="Tutors.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #6BD81E; flex: 0 0 auto"></span>Cari tutor</a>
+    <a href="Tutor.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #BE6FE0; flex: 0 0 auto"></span>Panel tutor</a>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div>
+      <h1 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 28px">Riwayat sesi</h1>
+      <p style="margin: 6px 0 0; color: #5A4752">Pilih sesi untuk membuka ringkasan dan materinya lagi.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <span style="padding: 8px 14px; border-radius: 999px; background: #2A1A24; color: #FFFFFF; font-size: 14px; font-weight: 600">Semua</span>
+      <span style="padding: 8px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E4CDBC; font-size: 14px">Matematika</span>
+      <span style="padding: 8px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E4CDBC; font-size: 14px">Fisika</span>
+      <span style="padding: 8px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E4CDBC; font-size: 14px">Kimia</span>
+      <span style="padding: 8px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E4CDBC; font-size: 14px">B. Inggris</span>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{ lessons }}" as="l" hint-placeholder-count="5">
+          <button onClick="{{ l.pick }}" style="text-align: left; font: inherit; color: #2A1A24; cursor: pointer; background: {{ l.bg }}; border: 2px solid {{ l.bd }}; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+            <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #5A4752"><span>{{ l.date }} · {{ l.subject }}</span><strong style="color: #2A1A24">{{ l.score }}</strong></span>
+            <span style="font-weight: 600">{{ l.topic }}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <article style="flex: 2 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 18px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="align-self: flex-start; font-size: 12px; font-weight: 600; background: #FDE68A; padding: 4px 10px; border-radius: 999px">{{ cur.subject }}</span>
+          <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 26px">{{ cur.topic }}</h2>
+          <span style="color: #5A4752; font-size: 14px">{{ cur.date }} · {{ cur.mode }} · Tutor [Nama Tutor] · Nilai kuis {{ cur.score }}</span>
+        </div>
+        <section style="display: flex; flex-direction: column; gap: 8px">
+          <h3 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 16px">Ringkasan materi</h3>
+          <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.6; color: #4A3A44">
+            <sc-for list="{{ cur.points }}" as="p" hint-placeholder-count="3"><li>{{ p }}</li></sc-for>
+          </ul>
+        </section>
+        <section style="background: #FFF8EE; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+          <h3 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 16px">Catatan tutor</h3>
+          <p style="margin: 0; color: #4A3A44; line-height: 1.6">{{ cur.note }}</p>
+        </section>
+        <section style="display: flex; flex-direction: column; gap: 10px">
+          <h3 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 16px">File sesi</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <a href="Resources.dc.html" style="padding: 10px 14px; border: 1px solid #E4CDBC; border-radius: 14px; text-decoration: none; color: #2A1A24; font-size: 14px"><strong style="color: #B91C1C">PDF</strong> Ringkasan – {{ cur.topic }}</a>
+            <a href="Resources.dc.html" style="padding: 10px 14px; border: 1px solid #E4CDBC; border-radius: 14px; text-decoration: none; color: #2A1A24; font-size: 14px"><strong style="color: #B91C1C">PDF</strong> Latihan soal (10 nomor)</a>
+          </div>
+        </section>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid #F7ECE2">
+          <a href="Resources.dc.html" style="padding: 12px 18px; background: #B8277E; color: #FFFFFF; box-shadow: 0 4px 0 #7A1450; border-radius: 14px; text-decoration: none; font-weight: 600">Pelajari lagi</a>
+          <a href="#" style="padding: 12px 18px; border: 1px solid #E4CDBC; color: #2A1A24; border-radius: 14px; text-decoration: none; font-weight: 600">PR: {{ cur.hw }}</a>
+        </div>
+      </article>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 0 }; }
+  renderVals() {
+    const data = [
+      { date: '2 Des', subject: 'Matematika', topic: 'Fungsi kuadrat & grafik', score: 85, mode: 'Online', hw: 'LKS hal. 42 no. 1–5',
+        points: ['Bentuk umum f(x) = ax² + bx + c dan arti nilai a', 'Mencari titik puncak: x = −b/2a', 'Menggambar grafik dari akar, sumbu simetri, dan titik potong sumbu y'],
+        note: 'Sudah lancar mencari titik puncak. Masih sering tertukar tanda saat memakai rumus ABC, latihan 5 soal lagi.' },
+      { date: '29 Nov', subject: 'Fisika', topic: 'Gerak lurus berubah beraturan', score: 78, mode: 'Onsite', hw: 'Latihan GLBB 1–8',
+        points: ['Beda GLB dan GLBB', 'Tiga rumus utama GLBB', 'Membaca grafik v–t'], note: 'Paham konsep, perlu latihan soal cerita.' },
+      { date: '27 Nov', subject: 'Kimia', topic: 'Konfigurasi elektron', score: 72, mode: 'Online', hw: 'Tabel 20 unsur',
+        points: ['Aturan Aufbau', 'Larangan Pauli & aturan Hund', 'Elektron valensi'], note: 'Ulangi urutan subkulit sebelum ulangan.' },
+      { date: '25 Nov', subject: 'B. Inggris', topic: 'Report text', score: 81, mode: 'Onsite', hw: 'Tulis 1 report text',
+        points: ['Struktur: general classification & description', 'Simple present tense', 'Kosakata ilmiah'], note: 'Tulisan rapi, perhatikan subject-verb agreement.' },
+      { date: '22 Nov', subject: 'Matematika', topic: 'Persamaan kuadrat', score: 70, mode: 'Online', hw: 'LKS hal. 30',
+        points: ['Faktorisasi', 'Melengkapkan kuadrat sempurna', 'Rumus ABC'], note: 'Titik awal yang baik.' }
+    ];
+    const sel = this.state.sel;
+    return {
+      cur: data[sel],
+      lessons: data.map((l, i) => ({ ...l, bg: i === sel ? '#FFE4F2' : '#FFFFFF', bd: i === sel ? '#B8277E' : '#F1DCCB', pick: () => this.setState({ sel: i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

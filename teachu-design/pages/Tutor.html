@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>teach'u – Panel tutor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF8EE}
+a{color:#B8277E}a:hover{color:#7A1450}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #2A1A24; background: #FFF8EE; display: flex; flex-wrap: wrap; min-height: 1750px">
+  <aside style="flex: 1 1 220px; background: #FFFFFF; border-right: 1px solid #F1DCCB; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+    <a href="Main.dc.html" aria-label="teach'u – beranda" style="padding: 0 14px 20px; display: flex; align-self: flex-start"><img src="../assets/logo.png" alt="teach'u" style="height: 34px; width: auto; display: block"></a>
+    <a href="Dashboard.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EC64B8; flex: 0 0 auto"></span>Dashboard</a>
+    <a href="Lessons.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EF4B4B; flex: 0 0 auto"></span>Riwayat sesi</a>
+    <a href="Calendar.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #EDD33A; flex: 0 0 auto"></span>Kalender</a>
+    <a href="Resources.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #52BBEA; flex: 0 0 auto"></span>Bank materi &amp; soal</a>
+    <a href="Tutors.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #4A3A44; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #6BD81E; flex: 0 0 auto"></span>Cari tutor</a>
+    <a href="Tutor.dc.html" style="padding: 11px 16px; border-radius: 999px; font-weight: 700; display: flex; align-items: center; gap: 10px; background: #FFE4F2; color: #8E1F5F; font-weight: 600; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 999px; background: #BE6FE0; flex: 0 0 auto"></span>Panel tutor</a>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div>
+      <h1 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 28px">Panel tutor</h1>
+      <p style="margin: 6px 0 0; color: #5A4752">Catat sesi, input nilai, dan unggah file. Semua langsung muncul di dashboard siswa.</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <form style="flex: 3 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 22px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 18px">Catat sesi baru</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Siswa<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>[Nama Siswa]</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Tanggal<input type="date" style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Mapel<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Matematika</option><option>Fisika</option><option>Kimia</option><option>B. Inggris</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Mode<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Online</option><option>Onsite</option></select></label>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Topik<input type="text" placeholder="mis. Fungsi kuadrat &amp; grafik" style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Ringkasan materi (satu poin per baris)<textarea rows="4" style="padding: 10px 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; resize: vertical"></textarea></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Catatan untuk siswa<textarea rows="2" style="padding: 10px 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; resize: vertical"></textarea></label>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Nilai kuis (0–100)<input type="number" min="0" max="100" style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">PR<input type="text" style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400"></label>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Lampiran PDF<input type="file" accept="application/pdf" style="padding: 12px; border: 1px dashed #C9AE9C; border-radius: 14px; font: inherit; font-weight: 400"></label>
+        <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 22px; border: 0; border-radius: 14px; background: #B8277E; color: #FFFFFF; box-shadow: 0 4px 0 #7A1450; font: inherit; font-weight: 600; cursor: pointer">Simpan sesi</button>
+      </form>
+
+      <form style="flex: 2 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 22px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 18px">Unggah ke bank</h2>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Judul<input type="text" style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Jenis<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Materi PDF</option><option>Past paper</option><option>Latihan soal</option></select></label>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Mapel<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Matematika</option><option>Fisika</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Kelas<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>X</option><option>XI</option><option>XII</option></select></label>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">File PDF<input type="file" accept="application/pdf" style="padding: 12px; border: 1px dashed #C9AE9C; border-radius: 14px; font: inherit; font-weight: 400"></label>
+        <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 22px; border: 0; border-radius: 14px; background: #2A1A24; color: #FFFFFF; box-shadow: 0 4px 0 #000000; font: inherit; font-weight: 600; cursor: pointer">Unggah</button>
+      </form>
+    </div>
+
+    <section style="background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div>
+        <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 18px">Ujian siswa</h2>
+        <p style="margin: 4px 0 0; font-size: 14px; color: #5A4752">Tambah jadwal ujian, lalu isi nilainya setelah hasil keluar. Muncul di dashboard siswa.</p>
+      </div>
+      <form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Siswa<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>[Siswa 1]</option></select></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Jenis ujian<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>UH</option><option>PTS</option><option>PAS</option><option>Try out</option></select></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Mapel<select style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option>Matematika</option><option>Fisika</option><option>Kimia</option><option>B. Inggris</option></select></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Tanggal<input type="date" style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Materi diujikan<input type="text" placeholder="mis. Bab 1–3" style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Nilai (opsional)<input type="number" min="0" max="100" style="min-height: 44px; padding: 0 12px; border: 1px solid #E4CDBC; border-radius: 14px; font: inherit; font-weight: 400"></label>
+        <button type="button" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 14px; background: #B8277E; color: #FFFFFF; box-shadow: 0 4px 0 #7A1450; font: inherit; font-weight: 600; cursor: pointer">Tambah ujian</button>
+      </form>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px">
+          <thead><tr style="text-align: left; color: #5A4752"><th style="padding: 10px 8px; border-bottom: 1px solid #F1DCCB">Tanggal</th><th style="padding: 10px 8px; border-bottom: 1px solid #F1DCCB">Ujian</th><th style="padding: 10px 8px; border-bottom: 1px solid #F1DCCB">Siswa</th><th style="padding: 10px 8px; border-bottom: 1px solid #F1DCCB">Status</th><th style="padding: 10px 8px; border-bottom: 1px solid #F1DCCB">Nilai</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ exams }}" as="x" hint-placeholder-count="4">
+              <tr>
+                <td style="padding: 10px 8px; border-bottom: 1px solid #F7ECE2">{{ x.date }}</td>
+                <td style="padding: 10px 8px; border-bottom: 1px solid #F7ECE2; font-weight: 600">{{ x.name }}</td>
+                <td style="padding: 10px 8px; border-bottom: 1px solid #F7ECE2">{{ x.student }}</td>
+                <td style="padding: 10px 8px; border-bottom: 1px solid #F7ECE2"><span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: {{ x.statusBg }}; color: #2A1A24">{{ x.status }}</span></td>
+                <td style="padding: 10px 8px; border-bottom: 1px solid #F7ECE2">
+                  <sc-if value="{{ x.done }}" hint-placeholder-val="{{ true }}"><strong>{{ x.score }}</strong></sc-if>
+                  <sc-if value="{{ x.pending }}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 6px; align-items: center"><input type="number" aria-label="Nilai {{ x.name }}" placeholder="0–100" style="width: 80px; min-height: 40px; padding: 0 10px; border: 1px solid #E4CDBC; border-radius: 8px; font: inherit"><button type="button" style="min-height: 40px; padding: 0 12px; border: 1px solid #B8277E; background: #FFFFFF; color: #B8277E; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer">Simpan</button></span></sc-if>
+                </td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #F1DCCB; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; font-size: 18px">Siswaku</h2>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px">
+          <thead><tr style="text-align: left; color: #5A4752"><th style="padding: 10px 8px; border-bottom: 1px solid #F1DCCB">Nama</th><th style="padding: 10px 8px; border-bottom: 1px solid #F1DCCB">Kelas</th><th style="padding: 10px 8px; border-bottom: 1px solid #F1DCCB">Mapel</th><th style="padding: 10px 8px; border-bottom: 1px solid #F1DCCB">Sesi</th><th style="padding: 10px 8px; border-bottom: 1px solid #F1DCCB">Rata-rata</th><th style="padding: 10px 8px; border-bottom: 1px solid #F1DCCB"></th></tr></thead>
+          <tbody>
+            <sc-for list="{{ students }}" as="s" hint-placeholder-count="3">
+              <tr><td style="padding: 12px 8px; border-bottom: 1px solid #F7ECE2; font-weight: 600">{{ s.name }}</td><td style="padding: 12px 8px; border-bottom: 1px solid #F7ECE2">{{ s.grade }}</td><td style="padding: 12px 8px; border-bottom: 1px solid #F7ECE2">{{ s.subjects }}</td><td style="padding: 12px 8px; border-bottom: 1px solid #F7ECE2">{{ s.sessions }}</td><td style="padding: 12px 8px; border-bottom: 1px solid #F7ECE2">{{ s.avg }}</td><td style="padding: 12px 8px; border-bottom: 1px solid #F7ECE2; text-align: right"><a href="Dashboard.dc.html">Lihat dashboard</a></td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1750}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      exams: [
+        { date: '8 Des', name: 'PAS Matematika', student: '[Siswa 1]', status: 'Terjadwal', statusBg: '#FDE68A', done: false, pending: true },
+        { date: '10 Des', name: 'PAS Fisika', student: '[Siswa 1]', status: 'Terjadwal', statusBg: '#FDE68A', done: false, pending: true },
+        { date: '28 Nov', name: 'UH 2 Matematika', student: '[Siswa 1]', status: 'Selesai', statusBg: '#D1FAE5', score: 85, done: true, pending: false },
+        { date: '21 Nov', name: 'UH 2 Kimia', student: '[Siswa 2]', status: 'Selesai', statusBg: '#D1FAE5', score: 71, done: true, pending: false }
+      ],
+      students: [
+        { name: '[Siswa 1]', grade: 'X', subjects: 'MTK, FIS', sessions: 12, avg: 78 },
+        { name: '[Siswa 2]', grade: 'XI', subjects: 'KIM', sessions: 7, avg: 71 },
+        { name: '[Siswa 3]', grade: 'X', subjects: 'B. Inggris', sessions: 4, avg: 83 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
