@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router'
 import { useAuth } from '../auth/context'
 import { Logo } from '../components/Logo'
@@ -75,7 +75,9 @@ export function AppLayout() {
         </button>
       </aside>
       <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-6 p-8">
-        <Outlet />
+        <Suspense fallback={<div aria-hidden="true" className="h-64 animate-pulse rounded-[22px] border border-line bg-white" />}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   )

@@ -1,13 +1,19 @@
+import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { RequireAuth } from './auth/RequireAuth'
 import { AppLayout } from './layouts/AppLayout'
-import { Calendar, Dashboard, Lessons, Resources, TutorPanel } from './pages/AppPages'
+import { Resources, TutorPanel } from './pages/AppPages'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import Styleguide from './pages/Styleguide'
 import TutorDetail from './pages/TutorDetail'
 import Tutors from './pages/Tutors'
+
+// student-app pages load on demand (the dashboard pulls in the chart library)
+const Dashboard = lazy(() => import('./pages/app/Dashboard'))
+const Lessons = lazy(() => import('./pages/app/Lessons'))
+const Calendar = lazy(() => import('./pages/app/Calendar'))
 
 export default function App() {
   return (
