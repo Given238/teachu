@@ -1,8 +1,10 @@
 import { ButtonLink } from '../components/Button'
 import { Mascot } from '../components/Mascot'
+import { usePageMeta } from '../lib/usePageMeta'
 import { PublicLayout } from '../layouts/PublicLayout'
 
 export default function NotFound() {
+  usePageMeta('Halaman tidak ditemukan')
   return (
     <PublicLayout>
       <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-5 px-8 py-16 text-center">

@@ -8,6 +8,7 @@ import { Mascot } from '../components/Mascot'
 import { cn } from '../lib/cn'
 import { isSupabaseConfigured } from '../lib/supabase'
 import type { Role } from '../lib/types'
+import { usePageMeta } from '../lib/usePageMeta'
 
 const ROLES: { value: Role; label: string; cta: string }[] = [
   { value: 'student', label: 'Siswa', cta: 'Masuk sebagai siswa' },
@@ -25,6 +26,8 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+
+  usePageMeta('Masuk', "Masuk ke dashboard teach'u sebagai siswa atau tutor.")
 
   if (loading) return <AuthSplash />
   if (user && !busy) return <Navigate to={homeFor(myRole)} replace />

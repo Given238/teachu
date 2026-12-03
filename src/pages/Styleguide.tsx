@@ -12,6 +12,7 @@ import { StatTile } from '../components/StatTile'
 import { SubjectCard } from '../components/SubjectCard'
 import { SubjectTag } from '../components/SubjectTag'
 import { SUBJECTS } from '../lib/subjects'
+import { usePageMeta } from '../lib/usePageMeta'
 
 const SWATCHES: { group: string; items: [string, string][] }[] = [
   {
@@ -70,6 +71,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 }
 
 export default function Styleguide() {
+  usePageMeta('Styleguide')
   const [chip, setChip] = useState('Semua')
   const [tab, setTab] = useState('Materi PDF')
 

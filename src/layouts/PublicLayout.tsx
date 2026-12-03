@@ -3,13 +3,13 @@ import { Link, useLocation } from 'react-router'
 import { ButtonLink } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { SocialButtons } from '../components/SocialButtons'
-import { GROUP_NAME, INSTAGRAM_HANDLE, WHATSAPP_NUMBER, instagramUrl, whatsappUrl } from '../lib/config'
+import { GROUP_NAME, INSTAGRAM_HANDLE, WHATSAPP_DISPLAY, instagramUrl, whatsappUrl } from '../lib/config'
 
 const navLink = 'text-muted-2 no-underline hover:text-primary-dark'
 
 function FullHeader() {
   return (
-    <header className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-8 py-5">
+    <header className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
       <Logo height={40} />
       <nav aria-label="Utama" className="flex flex-wrap items-center gap-[22px] text-base font-bold">
         <Link to="/tutors" className={navLink}>Tutor kami</Link>
@@ -24,7 +24,7 @@ function FullHeader() {
 
 function FullFooter() {
   return (
-    <footer className="border-t-2 border-ink bg-blush px-8 pt-12 pb-8">
+    <footer className="border-t-2 border-ink bg-blush px-5 pt-12 pb-8 sm:px-8">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8">
         <div className="flex flex-wrap justify-between gap-10">
           <div className="flex flex-[1_1_280px] flex-col gap-3">
@@ -44,7 +44,7 @@ function FullFooter() {
             <strong className="font-heading text-lg">Ngobrol sama kami</strong>
             <SocialButtons />
             <span className="text-muted-2">
-              WA {WHATSAPP_NUMBER} · IG @{INSTAGRAM_HANDLE}
+              WA {WHATSAPP_DISPLAY} · IG @{INSTAGRAM_HANDLE}
             </span>
           </div>
         </div>
@@ -60,7 +60,7 @@ function FullFooter() {
 function SlimFooter({ note }: { note: string }) {
   return (
     <footer className="border-t-2 border-ink bg-blush">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-8 py-6 font-bold">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-5 py-6 font-bold sm:px-8">
         <span>{note}</span>
         <span className="flex gap-4">
           <a href={whatsappUrl()} target="_blank" rel="noreferrer">WhatsApp</a>
@@ -100,7 +100,7 @@ export function PublicLayout({
   return (
     <div className="flex min-h-screen flex-col bg-cream font-body text-ink">
       {header === 'full' ? <FullHeader /> : header}
-      <div className="flex-1">{children}</div>
+      <main className="flex-1">{children}</main>
       {footer === 'full' ? <FullFooter /> : <SlimFooter note={footerNote} />}
     </div>
   )
@@ -110,7 +110,7 @@ export function PublicLayout({
 export function SlimHeader({ children }: { children?: ReactNode }) {
   return (
     <header className="border-b-2 border-ink">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-[18px] px-8 py-[22px]">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-[18px] px-5 py-[22px] sm:px-8">
         <Logo height={40} />
         {children}
       </div>
