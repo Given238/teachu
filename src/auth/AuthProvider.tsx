@@ -1,6 +1,6 @@
 import type { Session } from '@supabase/supabase-js'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { isSupabaseConfigured, supabase } from '../lib/supabase'
+import { supabase } from '../lib/supabase'
 import type { Profile } from '../lib/types'
 import { AuthContext, type AuthState } from './context'
 
@@ -21,11 +21,10 @@ function friendlyError(message: string): string {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
-  const [loading, setLoading] = useState(isSupabaseConfigured)
+  const [loading, setLoading] = useState(true)
 
   // 1. keep the session in sync
   useEffect(() => {
-    if (!isSupabaseConfigured) return
     let active = true
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return
@@ -66,7 +65,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [userId])
 
   const signIn = useCallback<AuthState['signIn']>(async (email, password) => {
-    if (!isSupabaseConfigured) return { error: 'Supabase belum dikonfigurasi (cek .env.local).', role: null }
     const { data, error } = await supabase.auth.signInWithPassword({ email, password })
     if (error || !data.user) return { error: friendlyError(error?.message ?? ''), role: null }
     const p = await fetchProfile(data.user.id)

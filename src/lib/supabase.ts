@@ -1,18 +1,17 @@
 import { createClient } from '@supabase/supabase-js'
 
 const url = import.meta.env.VITE_SUPABASE_URL
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 
-/** False when .env.local (or the Netlify env vars) are missing. Pages can show a friendly warning. */
-export const isSupabaseConfigured = Boolean(url && anonKey)
-
-if (!isSupabaseConfigured) {
-  console.warn(
-    "[teach'u] VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY belum diisi. Copy .env.example ke .env.local dan isi nilainya.",
+const missing = [!url && 'VITE_SUPABASE_URL', !publishableKey && 'VITE_SUPABASE_PUBLISHABLE_KEY'].filter(Boolean)
+if (missing.length) {
+  throw new Error(
+    `[teach'u] Missing ${missing.join(' and ')}. ` +
+      'Locally: copy .env.example to .env.local, fill it in and restart `npm run dev`. ' +
+      'On Netlify: add them under Project configuration → Environment variables, then redeploy.',
   )
 }
 
-// Fallback values keep the app from crashing when env vars are missing; requests will simply fail.
-export const supabase = createClient(url || 'http://localhost:54321', anonKey || 'missing-anon-key', {
+export const supabase = createClient(url!, publishableKey!, {
   auth: { persistSession: true, autoRefreshToken: true },
 })

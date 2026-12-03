@@ -6,7 +6,6 @@ import { Button } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { Mascot } from '../components/Mascot'
 import { cn } from '../lib/cn'
-import { isSupabaseConfigured } from '../lib/supabase'
 import type { Role } from '../lib/types'
 import { usePageMeta } from '../lib/usePageMeta'
 
@@ -81,11 +80,6 @@ export default function Login() {
           ))}
         </div>
 
-        {!isSupabaseConfigured && (
-          <p role="alert" className="m-0 rounded-[14px] bg-tint-exam px-3.5 py-2.5 text-sm font-semibold">
-            Supabase belum disambungkan. Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY dulu.
-          </p>
-        )}
 
         <label className="flex flex-col gap-1.5 text-sm font-semibold">
           Email
