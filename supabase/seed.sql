@@ -68,7 +68,7 @@ $$;
 -- tutor profiles (bios are placeholders: each tutor writes their own)
 -- ---------------------------------------------------------------------
 insert into public.tutor_profiles (id, bio, subjects, grades, modes, price_from, whatsapp, is_public) values
-  ('a0000000-0000-4000-8000-000000000001', '[Bio Clement: 2–3 kalimat pakai gaya bicaramu sendiri.]',   '{Biologi}',            '7–10', '{Online,Onsite}', 39999, null, true),
+  ('a0000000-0000-4000-8000-000000000001', 'I am a tutor because I believe anyone can do anything, as long as they put their mind to it. I may not be the best, but I''m sure I''m good, which is why I wanna help the ones that want to learn.', '{Biologi}',            '7–10', '{Online,Onsite}', 39999, null, true),
   ('a0000000-0000-4000-8000-000000000002', '[Bio Callysta: 2–3 kalimat pakai gaya bicaramu sendiri.]',  '{Matematika}',         '7–10', '{Online,Onsite}', 49999, null, true),
   ('a0000000-0000-4000-8000-000000000003', '[Bio Given: 2–3 kalimat pakai gaya bicaramu sendiri.]',     '{Programming}',        '7–10', '{Online}',        39999, null, true),
   ('a0000000-0000-4000-8000-000000000004', '[Bio Elizabeth]', '{Fisika}',             '7–10', '{Online}', 44999, null, true),
