@@ -1,32 +1,104 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
 @import 'tailwindcss';
 
 @theme {
   --font-heading: 'Fredoka', sans-serif;
   --font-body: 'Nunito', system-ui, sans-serif;
+
+  /* base */
   --color-cream: #fff8ee;
+  --color-cream-deep: #f7ece2;
   --color-ink: #2a1a24;
   --color-muted: #5a4752;
+  --color-muted-2: #4a3a44;
   --color-line: #f1dccb;
+  --color-line-strong: #e4cdbc;
   --color-blush: #ffe4f2;
   --color-primary: #b8277e;
   --color-primary-dark: #7a1450;
   --color-link: #a01f6c;
+  --color-nav-active: #8e1f5f;
+  --color-success: #2e7d0e;
+
+  /* logo colours */
+  --color-brand-red: #ef4b4b;
+  --color-brand-yellow: #edd33a;
+  --color-brand-green: #6bd81e;
+  --color-brand-blue: #52bbea;
+  --color-brand-purple: #be6fe0;
+  --color-brand-pink: #ec64b8;
+
+  /* subject tints */
+  --color-tint-red: #ffc9c9;
+  --color-tint-blue: #c4e9fa;
+  --color-tint-green: #d3f5b8;
+  --color-tint-purple: #e9d3f5;
+  --color-tint-exam: #fdf1a8;
+
+  /* radii */
+  --radius-card: 22px;
+  --radius-card-lg: 28px;
+  --radius-gumroad: 6px;
 }
 
-body {
-  margin: 0;
-  background: var(--color-cream);
-  color: var(--color-ink);
-  font-family: var(--font-body);
+@layer base {
+  body {
+    margin: 0;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+  a {
+    color: var(--color-link);
+  }
+  a:hover {
+    color: var(--color-primary-dark);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-brand-pink);
+  }
 }
 
+/* ---------- animations (from the mockups) ---------- */
 @keyframes bob {
   0%, 100% { transform: translateY(0) scale(1, 1); }
   50% { transform: translateY(-8px) scale(0.98, 1.03); }
 }
-.bob { animation: bob 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes jump {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  35% { transform: translateY(-24px) scale(0.95, 1.06); }
+  60% { transform: translateY(0) scale(1.08, 0.92); }
+  75% { transform: scale(1, 1); }
+}
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -6deg; }
+  75% { rotate: 6deg; }
+}
+@keyframes shake {
+  0%, 100% { translate: 0 0; }
+  25% { translate: -3px 0; }
+  75% { translate: 3px 0; }
+}
+@keyframes floaty {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+.mascot-idle { animation: bob 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+.mascot-jump { animation: jump 1.3s cubic-bezier(0.3, 0.7, 0.4, 1) infinite; transform-origin: 50% 100%; }
+.mascot-shake { animation: shake 0.45s linear infinite; }
+.mascot-wiggle { transform-origin: 50% 90%; }
+.mascot-idle:hover,
+.mascot-wiggle:hover { animation: wiggle 0.5s ease-in-out; }
+.floaty { animation: floaty 3s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

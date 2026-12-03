@@ -1,12 +1,30 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
+import { AppLayout } from './layouts/AppLayout'
+import { Calendar, Dashboard, Lessons, Resources, TutorPanel } from './pages/AppPages'
 import Home from './pages/Home'
+import Login from './pages/Login'
+import NotFound from './pages/NotFound'
+import Styleguide from './pages/Styleguide'
+import TutorDetail from './pages/TutorDetail'
+import Tutors from './pages/Tutors'
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="*" element={<Home />} />
+        <Route path="/tutors" element={<Tutors />} />
+        <Route path="/tutors/:id" element={<TutorDetail />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/styleguide" element={<Styleguide />} />
+        <Route path="/app" element={<AppLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="lessons" element={<Lessons />} />
+          <Route path="calendar" element={<Calendar />} />
+          <Route path="resources" element={<Resources />} />
+          <Route path="tutor" element={<TutorPanel />} />
+        </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   )
