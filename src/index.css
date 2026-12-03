@@ -83,6 +83,14 @@
   25% { translate: -3px 0; }
   75% { translate: 3px 0; }
 }
+@keyframes think {
+  0%, 100% { rotate: -7deg; }
+  50% { rotate: -2deg; }
+}
+@keyframes bubble {
+  0%, 100% { translate: 0 0; opacity: 1; }
+  50% { translate: 0 -4px; opacity: 0.75; }
+}
 @keyframes floaty {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -6px; }
@@ -92,6 +100,8 @@
 .mascot-jump { animation: jump 1.3s cubic-bezier(0.3, 0.7, 0.4, 1) infinite; transform-origin: 50% 100%; }
 .mascot-shake { animation: shake 0.45s linear infinite; }
 .mascot-wiggle { transform-origin: 50% 90%; }
+.mascot-think { animation: think 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.mascot-bubble { animation: bubble 3.2s ease-in-out infinite; }
 .mascot-idle:hover,
 .mascot-wiggle:hover { animation: wiggle 0.5s ease-in-out; }
 .floaty { animation: floaty 3s ease-in-out infinite; }

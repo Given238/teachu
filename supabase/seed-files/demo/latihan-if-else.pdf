@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1057 >>
+stream
+0.722 0.153 0.494 rg 0 782 595 60 re f
+BT /F2 22 Tf 1 1 1 rg 48 802 Td (Latihan Logika If-Else) Tj ET
+BT /F1 11 Tf 0.35 0.28 0.32 rg 48 758 Td (Programming - Kelas 7 - Latihan soal) Tj ET
+BT /F1 12 Tf 0.165 0.102 0.141 rg 16 TL 48 722 Td
+(Bisa dikerjakan di Scratch atau Python.) Tj
+T* () Tj
+T* (1. Minta pengguna memasukkan angka. Tampilkan "Genap" atau "Ganjil".) Tj
+T* (2. Minta nilai ujian. Tampilkan "Tuntas" kalau nilai >= 75,) Tj
+T* (   selain itu "Remedial".) Tj
+T* (3. Minta suhu \(Celcius\). Tampilkan "Dingin" \(< 20\), "Sejuk" \(20-27\),) Tj
+T* (   atau "Panas" \(> 27\).) Tj
+T* (4. Game tebak angka: komputer menyimpan angka 7. Pengguna menebak,) Tj
+T* (   program menjawab "Terlalu kecil", "Terlalu besar", atau "Benar!".) Tj
+T* (5. Tambahkan skor ke game nomor 4: skor mulai dari 10,) Tj
+T* (   berkurang 1 setiap tebakan salah.) Tj
+T* () Tj
+T* (Operator perbandingan: <  >  <=  >=  ==  !=) Tj
+T* (Gabungkan kondisi dengan and / or.) Tj
+ET
+BT /F1 9 Tf 0.45 0.4 0.43 rg 48 40 Td (teach'u - bimbel oleh pelajar, untuk pelajar - file demo) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (Latihan Logika If-Else) /Producer (teach'u seed) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+0000001559 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1637
+%%EOF

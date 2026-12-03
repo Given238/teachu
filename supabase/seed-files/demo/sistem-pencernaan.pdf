@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1128 >>
+stream
+0.722 0.153 0.494 rg 0 782 595 60 re f
+BT /F2 22 Tf 1 1 1 rg 48 802 Td (Peta Konsep Sistem Pencernaan) Tj ET
+BT /F1 11 Tf 0.35 0.28 0.32 rg 48 758 Td (Biologi - Kelas 8 - Materi) Tj ET
+BT /F1 12 Tf 0.165 0.102 0.141 rg 16 TL 48 722 Td
+(Urutan saluran pencernaan) Tj
+T* (Mulut -> kerongkongan -> lambung -> usus halus -> usus besar -> anus) Tj
+T* () Tj
+T* (Pencernaan mekanik: makanan dihancurkan secara fisik) Tj
+T* (\(dikunyah gigi, diremas otot lambung\).) Tj
+T* (Pencernaan kimiawi: makanan diurai oleh enzim.) Tj
+T* () Tj
+T* (Enzim penting) Tj
+T* (- Amilase \(mulut\): amilum -> maltosa) Tj
+T* (- Pepsin \(lambung\): protein -> pepton) Tj
+T* (- HCl \(lambung\): membunuh kuman, mengaktifkan pepsinogen) Tj
+T* (- Lipase \(pankreas\): lemak -> asam lemak + gliserol) Tj
+T* (- Tripsin \(pankreas\): pepton -> asam amino) Tj
+T* () Tj
+T* (Kelenjar pencernaan: kelenjar ludah, hati \(empedu\), pankreas.) Tj
+T* (Penyerapan sari makanan terjadi di usus halus \(vili\).) Tj
+T* (Usus besar menyerap air dan membentuk feses.) Tj
+ET
+BT /F1 9 Tf 0.45 0.4 0.43 rg 48 40 Td (teach'u - bimbel oleh pelajar, untuk pelajar - file demo) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (Peta Konsep Sistem Pencernaan) /Producer (teach'u seed) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+0000001630 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1715
+%%EOF

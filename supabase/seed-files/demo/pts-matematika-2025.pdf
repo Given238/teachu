@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1092 >>
+stream
+0.722 0.153 0.494 rg 0 782 595 60 re f
+BT /F2 22 Tf 1 1 1 rg 48 802 Td (PTS Ganjil Matematika 2025) Tj ET
+BT /F1 11 Tf 0.35 0.28 0.32 rg 48 758 Td (Matematika - Kelas 10 - Past paper \(soal latihan contoh\)) Tj ET
+BT /F1 12 Tf 0.165 0.102 0.141 rg 16 TL 48 722 Td
+(Kerjakan soal berikut. Waktu: 90 menit.) Tj
+T* () Tj
+T* (1. Tentukan himpunan penyelesaian dari 2x - 7 = 3x + 4.) Tj
+T* (2. Tentukan nilai x yang memenuhi |x - 3| = 5.) Tj
+T* (3. Selesaikan sistem persamaan: x + y = 10 dan 2x - y = 5.) Tj
+T* (4. Tentukan akar-akar dari x^2 - 7x + 12 = 0.) Tj
+T* (5. Harga 3 buku dan 2 pensil Rp27.000, sedangkan 2 buku dan) Tj
+T* (   1 pensil Rp17.000. Berapa harga 1 buku?) Tj
+T* (6. Tentukan sumbu simetri grafik f\(x\) = x^2 + 6x - 1.) Tj
+T* (7. Tentukan diskriminan dari 2x^2 - 3x + 5 = 0 dan jenis akarnya.) Tj
+T* () Tj
+T* (Kunci singkat) Tj
+T* (1. x = -11   2. x = 8 atau x = -2   3. x = 5, y = 5) Tj
+T* (4. x = 3 atau x = 4   5. Rp7.000   6. x = -3   7. D = -31 \(tidak real\)) Tj
+ET
+BT /F1 9 Tf 0.45 0.4 0.43 rg 48 40 Td (teach'u - bimbel oleh pelajar, untuk pelajar - file demo) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (PTS Ganjil Matematika 2025) /Producer (teach'u seed) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+0000001594 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1676
+%%EOF

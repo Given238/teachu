@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1115 >>
+stream
+0.722 0.153 0.494 rg 0 782 595 60 re f
+BT /F2 22 Tf 1 1 1 rg 48 802 Td (Ringkasan Fungsi Kuadrat) Tj ET
+BT /F1 11 Tf 0.35 0.28 0.32 rg 48 758 Td (Matematika - Kelas 10 - Materi) Tj ET
+BT /F1 12 Tf 0.165 0.102 0.141 rg 16 TL 48 722 Td
+(Bentuk umum: f\(x\) = ax^2 + bx + c, dengan a tidak sama dengan 0.) Tj
+T* (- a > 0: grafik terbuka ke atas \(punya titik minimum\).) Tj
+T* (- a < 0: grafik terbuka ke bawah \(punya titik maksimum\).) Tj
+T* () Tj
+T* (Titik puncak) Tj
+T* (- Sumbu simetri: x = -b / 2a) Tj
+T* (- Nilai puncak: y = f\(-b / 2a\) = -D / 4a, dengan D = b^2 - 4ac) Tj
+T* () Tj
+T* (Langkah menggambar grafik) Tj
+T* (1. Cari titik potong sumbu x \(akar-akar f\(x\) = 0\), kalau ada.) Tj
+T* (2. Cari titik potong sumbu y: \(0, c\).) Tj
+T* (3. Cari sumbu simetri dan titik puncak.) Tj
+T* (4. Hubungkan titik-titiknya jadi parabola yang mulus.) Tj
+T* () Tj
+T* (Contoh: f\(x\) = x^2 - 4x + 3) Tj
+T* (Akar: x = 1 dan x = 3. Potong sumbu y: \(0, 3\).) Tj
+T* (Sumbu simetri x = 2, titik puncak \(2, -1\).) Tj
+ET
+BT /F1 9 Tf 0.45 0.4 0.43 rg 48 40 Td (teach'u - bimbel oleh pelajar, untuk pelajar - file demo) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (Ringkasan Fungsi Kuadrat) /Producer (teach'u seed) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+0000001617 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1697
+%%EOF

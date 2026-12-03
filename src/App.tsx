@@ -2,7 +2,7 @@ import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { RequireAuth } from './auth/RequireAuth'
 import { AppLayout } from './layouts/AppLayout'
-import { Resources, TutorPanel } from './pages/AppPages'
+import { TutorPanel } from './pages/AppPages'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
@@ -14,6 +14,7 @@ import Tutors from './pages/Tutors'
 const Dashboard = lazy(() => import('./pages/app/Dashboard'))
 const Lessons = lazy(() => import('./pages/app/Lessons'))
 const Calendar = lazy(() => import('./pages/app/Calendar'))
+const Resources = lazy(() => import('./pages/app/Resources'))
 
 export default function App() {
   return (

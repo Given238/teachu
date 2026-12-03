@@ -136,15 +136,15 @@ insert into public.exams (id, student_id, created_by, type, subject, date, scope
 on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------------
--- resources (rows only: the PDFs at file_path are not uploaded yet)
+-- resources (PDFs: node scripts/make-seed-pdfs.mjs, then scripts/upload-seed-pdfs.mjs)
 -- ---------------------------------------------------------------------
 insert into public.resources (id, title, type, subject, grade, file_path, size_bytes, lesson_id, uploaded_by) values
-  ('e0000000-0000-4000-8000-000000000001', 'Ringkasan Fungsi Kuadrat',          'materi',     'Matematika',  '10', 'demo/ringkasan-fungsi-kuadrat.pdf',   1258291, 'c0000000-0000-4000-8000-000000000002', 'a0000000-0000-4000-8000-000000000002'),
-  ('e0000000-0000-4000-8000-000000000002', 'Persamaan Kuadrat Lengkap',         'materi',     'Matematika',  '10', 'demo/persamaan-kuadrat.pdf',          1572864, 'c0000000-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-000000000002'),
-  ('e0000000-0000-4000-8000-000000000003', 'Peta Konsep Sistem Pencernaan',     'materi',     'Biologi',     '8',  'demo/sistem-pencernaan.pdf',           629146, 'c0000000-0000-4000-8000-000000000004', 'a0000000-0000-4000-8000-000000000001'),
-  ('e0000000-0000-4000-8000-000000000004', 'Cheat Sheet Python Dasar',          'materi',     'Programming', '10', 'demo/cheat-sheet-python.pdf',          419430, 'c0000000-0000-4000-8000-000000000003', 'a0000000-0000-4000-8000-000000000003'),
-  ('e0000000-0000-4000-8000-000000000005', 'PTS Ganjil Matematika 2025',        'past_paper', 'Matematika',  '10', 'demo/pts-matematika-2025.pdf',        2202009, null, 'a0000000-0000-4000-8000-000000000002'),
-  ('e0000000-0000-4000-8000-000000000006', 'PAS Ganjil Biologi 2025',           'past_paper', 'Biologi',     '8',  'demo/pas-biologi-2025.pdf',          1887436, null, 'a0000000-0000-4000-8000-000000000001'),
-  ('e0000000-0000-4000-8000-000000000007', '20 Soal Fungsi Kuadrat',            'latihan',    'Matematika',  '10', 'demo/latihan-fungsi-kuadrat.pdf',      734003, null, 'a0000000-0000-4000-8000-000000000002'),
-  ('e0000000-0000-4000-8000-000000000008', 'Latihan Logika If-Else',            'latihan',    'Programming', '7',  'demo/latihan-if-else.pdf',             524288, 'c0000000-0000-4000-8000-000000000006', 'a0000000-0000-4000-8000-000000000003')
+  ('e0000000-0000-4000-8000-000000000001', 'Ringkasan Fungsi Kuadrat',          'materi',     'Matematika',  '10', 'demo/ringkasan-fungsi-kuadrat.pdf',   1933, 'c0000000-0000-4000-8000-000000000002', 'a0000000-0000-4000-8000-000000000002'),
+  ('e0000000-0000-4000-8000-000000000002', 'Persamaan Kuadrat Lengkap',         'materi',     'Matematika',  '10', 'demo/persamaan-kuadrat.pdf',          1802, 'c0000000-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-000000000002'),
+  ('e0000000-0000-4000-8000-000000000003', 'Peta Konsep Sistem Pencernaan',     'materi',     'Biologi',     '8',  'demo/sistem-pencernaan.pdf',          1951, 'c0000000-0000-4000-8000-000000000004', 'a0000000-0000-4000-8000-000000000001'),
+  ('e0000000-0000-4000-8000-000000000004', 'Cheat Sheet Python Dasar',          'materi',     'Programming', '10', 'demo/cheat-sheet-python.pdf',         1784, 'c0000000-0000-4000-8000-000000000003', 'a0000000-0000-4000-8000-000000000003'),
+  ('e0000000-0000-4000-8000-000000000005', 'PTS Ganjil Matematika 2025',        'past_paper', 'Matematika',  '10', 'demo/pts-matematika-2025.pdf',        1912, null, 'a0000000-0000-4000-8000-000000000002'),
+  ('e0000000-0000-4000-8000-000000000006', 'PAS Ganjil Biologi 2025',           'past_paper', 'Biologi',     '8',  'demo/pas-biologi-2025.pdf',          1848, null, 'a0000000-0000-4000-8000-000000000001'),
+  ('e0000000-0000-4000-8000-000000000007', '20 Soal Fungsi Kuadrat',            'latihan',    'Matematika',  '10', 'demo/latihan-fungsi-kuadrat.pdf',     2027, null, 'a0000000-0000-4000-8000-000000000002'),
+  ('e0000000-0000-4000-8000-000000000008', 'Latihan Logika If-Else',            'latihan',    'Programming', '7',  'demo/latihan-if-else.pdf',            1873, 'c0000000-0000-4000-8000-000000000006', 'a0000000-0000-4000-8000-000000000003')
 on conflict (id) do nothing;

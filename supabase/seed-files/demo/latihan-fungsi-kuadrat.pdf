@@ -1,0 +1,60 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1211 >>
+stream
+0.722 0.153 0.494 rg 0 782 595 60 re f
+BT /F2 22 Tf 1 1 1 rg 48 802 Td (20 Soal Fungsi Kuadrat) Tj ET
+BT /F1 11 Tf 0.35 0.28 0.32 rg 48 758 Td (Matematika - Kelas 10 - Latihan soal) Tj ET
+BT /F1 12 Tf 0.165 0.102 0.141 rg 16 TL 48 722 Td
+(Untuk setiap fungsi, tentukan: akar-akar, titik potong sumbu y,) Tj
+T* (sumbu simetri, dan titik puncak.) Tj
+T* () Tj
+T* ( 1. f\(x\) = x^2 - 6x + 8         11. f\(x\) = x^2 - 9) Tj
+T* ( 2. f\(x\) = x^2 + 2x - 3         12. f\(x\) = -x^2 + 4) Tj
+T* ( 3. f\(x\) = x^2 - 4x + 4         13. f\(x\) = 2x^2 - 8x) Tj
+T* ( 4. f\(x\) = -x^2 + 2x + 8        14. f\(x\) = x^2 + 4x + 5) Tj
+T* ( 5. f\(x\) = 2x^2 - 4x - 6        15. f\(x\) = -2x^2 + 8x - 6) Tj
+T* ( 6. f\(x\) = x^2 - 2x - 15        16. f\(x\) = x^2 - x - 2) Tj
+T* ( 7. f\(x\) = -x^2 - 4x + 5        17. f\(x\) = 3x^2 - 12) Tj
+T* ( 8. f\(x\) = x^2 + 8x + 12        18. f\(x\) = x^2 + 6x + 9) Tj
+T* ( 9. f\(x\) = 2x^2 + 3x - 2        19. f\(x\) = -x^2 + 6x - 9) Tj
+T* (10. f\(x\) = x^2 - 10x + 21       20. f\(x\) = 4x^2 - 4x + 1) Tj
+T* () Tj
+T* (Tantangan: gambar grafik nomor 1, 4, dan 14 di kertas berpetak.) Tj
+ET
+BT /F1 9 Tf 0.45 0.4 0.43 rg 48 40 Td (teach'u - bimbel oleh pelajar, untuk pelajar - file demo) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (20 Soal Fungsi Kuadrat) /Producer (teach'u seed) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+0000001713 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1791
+%%EOF

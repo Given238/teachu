@@ -7,7 +7,7 @@ import { Chip } from '../../components/Pill'
 import { SubjectTag } from '../../components/SubjectTag'
 import { cn } from '../../lib/cn'
 import { fmtShort } from '../../lib/dates'
-import { doneLessons, fetchLessonResources, fetchLessons, signedResourceUrl, type LessonRow } from '../../lib/learning'
+import { doneLessons, fetchLessonResources, fetchLessons, openResource, type LessonRow } from '../../lib/learning'
 import type { Resource } from '../../lib/types'
 import { useAsync } from '../../lib/useAsync'
 import { usePageMeta } from '../../lib/usePageMeta'
@@ -189,20 +189,11 @@ function LessonFiles({ lessonId }: { lessonId: string }) {
   const [failed, setFailed] = useState<string | null>(null)
 
   async function open(r: Resource) {
-    // open the tab synchronously so pop-up blockers allow it, then point it at the signed URL
-    const tab = window.open('', '_blank')
     setOpening(r.id)
     setFailed(null)
     try {
-      const url = await signedResourceUrl(r.file_path)
-      if (tab) {
-        tab.opener = null
-        tab.location.href = url
-      } else {
-        window.location.assign(url)
-      }
+      await openResource(r.file_path)
     } catch {
-      tab?.close()
       setFailed(r.id)
     } finally {
       setOpening(null)

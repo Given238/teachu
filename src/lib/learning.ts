@@ -54,11 +54,42 @@ export async function fetchLessonResources(lessonId: string): Promise<Resource[]
   return (data ?? []) as Resource[]
 }
 
-/** Short-lived link to a PDF in the private "resources" bucket. */
-export async function signedResourceUrl(filePath: string): Promise<string> {
-  const { data, error } = await supabase.storage.from('resources').createSignedUrl(filePath, 60 * 10)
+/** Signed links to the private "resources" bucket stay valid for 1 hour. */
+const SIGNED_URL_SECONDS = 60 * 60
+
+/** Signed link to a PDF. With downloadName the file is served as an attachment (saves instead of opening). */
+export async function signedResourceUrl(filePath: string, downloadName?: string): Promise<string> {
+  const { data, error } = await supabase.storage
+    .from('resources')
+    .createSignedUrl(filePath, SIGNED_URL_SECONDS, downloadName ? { download: downloadName } : undefined)
   if (error || !data) throw error ?? new Error('Gagal membuat link file')
   return data.signedUrl
+}
+
+/**
+ * Opens a resource PDF in a new tab. The tab is opened before the (async) signed URL exists,
+ * so pop-up blockers still treat it as a click; it is closed again if signing fails.
+ */
+export async function openResource(filePath: string): Promise<void> {
+  const tab = window.open('', '_blank')
+  try {
+    const url = await signedResourceUrl(filePath)
+    if (tab) {
+      tab.opener = null
+      tab.location.href = url
+    } else {
+      window.location.assign(url)
+    }
+  } catch (e) {
+    tab?.close()
+    throw e
+  }
+}
+
+/** Downloads a resource PDF (served as an attachment, so the current page stays put). */
+export async function downloadResource(filePath: string, title: string): Promise<void> {
+  const safe = title.replace(/[\\/:*?"<>|]+/g, '-').trim() || 'teachu'
+  window.location.assign(await signedResourceUrl(filePath, `${safe}.pdf`))
 }
 
 // ---------------------------------------------------------------------
@@ -192,4 +223,20 @@ export function examProgress(exams: ExamRow[]): ExamProgressRow[] {
 export function biggestImprovement(rows: ExamProgressRow[]) {
   const best = rows.filter((r) => r.delta != null && r.delta > 0).sort((a, b) => (b.delta as number) - (a.delta as number))[0]
   return best ?? null
+}
+
+// ---------------------------------------------------------------------
+// Resource bank
+// ---------------------------------------------------------------------
+
+/** lesson is null when the resource isn't tied to a lesson, or the lesson belongs to someone else (RLS). */
+export type ResourceRow = Resource & { lesson: { date: string; topic: string } | null }
+
+export async function fetchResources(): Promise<ResourceRow[]> {
+  const { data, error } = await supabase
+    .from('resources')
+    .select('*, lesson:lessons(date, topic)')
+    .order('created_at', { ascending: false })
+  if (error) throw error
+  return (data ?? []) as ResourceRow[]
 }
