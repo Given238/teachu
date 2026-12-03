@@ -52,14 +52,15 @@ function BookingCard({ tutor }: { tutor: PublicTutor }) {
   const s = slots[slot]
   const summary = `${s.day} · ${s.time} · ${mode}`
   const message = [
-    `Halo kak ${name}! Aku mau booking les di teach'u.`,
+    `Halo admin teach'u! Aku mau booking les.`,
     '',
+    `Tutor: Kak ${name}`,
     `Mapel: ${subject}`,
     `Paket: ${packs[pack].label} (${packs[pack].price})`,
     `Jadwal: ${s.day}, jam ${s.time}`,
     `Mode: ${mode}`,
     '',
-    'Masih ada slot nggak, kak? Makasih!',
+    'Slotnya masih ada nggak? Makasih!',
   ].join('\n')
 
   return (
@@ -161,7 +162,7 @@ function BookingCard({ tutor }: { tutor: PublicTutor }) {
         </fieldset>
 
         <ButtonLink
-          to={whatsappUrl(message, tutor.whatsapp ?? undefined)}
+          to={whatsappUrl(message)}
           target="_blank"
           rel="noreferrer"
           size="lg"
@@ -170,7 +171,7 @@ function BookingCard({ tutor }: { tutor: PublicTutor }) {
           Booking {summary}
         </ButtonLink>
         <span className="text-center text-sm text-muted">
-          Konfirmasi &amp; pembayaran lewat WhatsApp. Reschedule gratis sampai H-1.
+          Konfirmasi &amp; pembayaran lewat WhatsApp admin. Reschedule gratis sampai H-1.
         </span>
       </div>
     </aside>

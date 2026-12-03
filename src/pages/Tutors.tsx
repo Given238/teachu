@@ -130,7 +130,7 @@ export default function Tutors() {
             >
               Lihat semua tutor
             </Button>
-            <ButtonLink to={whatsappUrl("Halo teach'u! Aku lagi cari tutor, bisa bantu?")} target="_blank" rel="noreferrer">
+            <ButtonLink to={whatsappUrl("Halo admin teach'u! Aku lagi cari tutor, bisa bantu?")} target="_blank" rel="noreferrer">
               Chat kami
             </ButtonLink>
           </EmptyState>

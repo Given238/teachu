@@ -199,7 +199,7 @@ export default function Home() {
             <span className="font-heading text-[40px] font-bold sm:text-[46px]">
               Rp 34.999<span className="text-[17px] font-semibold text-muted"> / sesi</span>
             </span>
-            <ButtonLink to={whatsappUrl("Halo teach'u! Aku mau daftar les. Boleh info lebih lanjut?")} target="_blank" rel="noreferrer">
+            <ButtonLink to={whatsappUrl("Halo admin teach'u! Aku mau daftar les. Boleh info lebih lanjut?")} target="_blank" rel="noreferrer">
               Daftar via WhatsApp
             </ButtonLink>
           </div>

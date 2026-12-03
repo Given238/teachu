@@ -255,17 +255,17 @@ export default function Calendar() {
               Jadwal diatur oleh tutormu
             </strong>
             <span className="text-[15px] leading-normal text-line-strong">
-              Minta reschedule minimal H-1 lewat WhatsApp. Ujian dari sekolah juga bisa kamu kabarkan ke tutor supaya masuk ke
+              Minta reschedule minimal H-1 lewat WhatsApp admin. Ujian dari sekolah juga bisa kamu kabarkan ke admin supaya masuk ke
               kalender.
             </span>
             <ButtonLink
-              to={whatsappUrl("Halo teach'u! Aku mau ganti jadwal les / kabarin jadwal ujian.")}
+              to={whatsappUrl("Halo admin teach'u! Aku mau ganti jadwal les / kabarin jadwal ujian.")}
               target="_blank"
               rel="noreferrer"
               variant="outline"
               className="mt-1 self-start"
             >
-              Chat tutor
+              Chat admin
             </ButtonLink>
           </section>
         )}

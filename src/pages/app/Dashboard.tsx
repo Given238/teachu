@@ -350,7 +350,7 @@ function ExamSchedule({ exams, readOnly = false }: { exams: ExamRow[]; readOnly?
         Jadwal ujian
       </h2>
       {rows.length === 0 ? (
-        <EmptyState compact title="Belum ada ujian" body="Santai dulu. Kalau ada jadwal ujian, kabarin tutormu ya." mood="idle" />
+        <EmptyState compact title="Belum ada ujian" body="Santai dulu. Kalau ada jadwal ujian, kabarin admin lewat WhatsApp ya." mood="idle" />
       ) : (
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
           {rows.map((e) => {
@@ -451,7 +451,7 @@ function NextLesson({ lessons, readOnly = false }: { lessons: LessonRow[]; readO
   const time = fmtTimeRange(next.start_time, next.end_time)
   const tutor = next.tutor?.full_name
   const where = next.mode === 'Online' ? 'Online via Zoom / Google Meet' : 'Onsite'
-  const message = `Halo${tutor ? ` Kak ${tutor}` : ''}! Aku mau gabung sesi ${next.subject}${next.topic ? ` (${next.topic})` : ''} hari ${fmtLong(next.date)}${time ? `, ${time}` : ''}. ${next.mode === 'Online' ? 'Boleh minta link-nya?' : 'Ketemu di mana ya?'}`
+  const message = `Halo admin teach'u! Aku mau gabung sesi ${next.subject}${next.topic ? ` (${next.topic})` : ''}${tutor ? ` sama Kak ${tutor}` : ''} hari ${fmtLong(next.date)}${time ? `, ${time}` : ''}. ${next.mode === 'Online' ? 'Boleh minta link-nya?' : 'Ketemunya di mana ya?'}`
   return (
     <section className={`${narrow} gap-2.5 rounded-[22px] bg-ink text-white`} aria-labelledby="next-h">
       <span className="text-[13px] text-line-strong">Sesi berikutnya</span>
