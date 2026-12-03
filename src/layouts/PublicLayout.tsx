@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router'
 import { ButtonLink } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { SocialButtons } from '../components/SocialButtons'
-import { GROUP_NAME, INSTAGRAM_HANDLE, TIKTOK_HANDLE, WHATSAPP_NUMBER, instagramUrl, tiktokUrl, whatsappUrl } from '../lib/config'
+import { GROUP_NAME, INSTAGRAM_HANDLE, WHATSAPP_NUMBER, instagramUrl, whatsappUrl } from '../lib/config'
 
 const navLink = 'text-muted-2 no-underline hover:text-primary-dark'
 
@@ -44,7 +44,7 @@ function FullFooter() {
             <strong className="font-heading text-lg">Ngobrol sama kami</strong>
             <SocialButtons />
             <span className="text-muted-2">
-              WA {WHATSAPP_NUMBER} · IG @{INSTAGRAM_HANDLE} · TikTok @{TIKTOK_HANDLE}
+              WA {WHATSAPP_NUMBER} · IG @{INSTAGRAM_HANDLE}
             </span>
           </div>
         </div>
@@ -65,7 +65,6 @@ function SlimFooter({ note }: { note: string }) {
         <span className="flex gap-4">
           <a href={whatsappUrl()} target="_blank" rel="noreferrer">WhatsApp</a>
           <a href={instagramUrl} target="_blank" rel="noreferrer">Instagram</a>
-          <a href={tiktokUrl} target="_blank" rel="noreferrer">TikTok</a>
         </span>
       </div>
     </footer>

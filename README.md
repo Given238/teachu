@@ -14,6 +14,13 @@ npm run dev
 
 Other scripts: `npm run build`, `npm run lint`, `npm run preview`.
 
+## Supabase setup (once)
+
+1. Create a project at supabase.com. In **Project Settings → API**, copy the Project URL and the anon public key into `.env.local` (and into Netlify's environment variables).
+2. In **SQL Editor**, run `supabase/migrations/001_init.sql`, which creates the tables, RLS, storage buckets and sign-up trigger.
+3. Optional demo data: open `supabase/seed.sql` in the SQL Editor, change `demo_password` there (not in the repo), and run it.
+4. In **Authentication → Sign In / Providers**, turn off "Allow new users to sign up". Accounts are created by the team.
+
 ## Deploy
 
 Every push to `main` deploys automatically on Netlify (settings are in `netlify.toml`).

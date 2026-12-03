@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
+import { RequireAuth } from './auth/RequireAuth'
 import { AppLayout } from './layouts/AppLayout'
 import { Calendar, Dashboard, Lessons, Resources, TutorPanel } from './pages/AppPages'
 import Home from './pages/Home'
@@ -17,12 +18,26 @@ export default function App() {
         <Route path="/tutors/:id" element={<TutorDetail />} />
         <Route path="/login" element={<Login />} />
         <Route path="/styleguide" element={<Styleguide />} />
-        <Route path="/app" element={<AppLayout />}>
+        <Route
+          path="/app"
+          element={
+            <RequireAuth>
+              <AppLayout />
+            </RequireAuth>
+          }
+        >
           <Route index element={<Dashboard />} />
           <Route path="lessons" element={<Lessons />} />
           <Route path="calendar" element={<Calendar />} />
           <Route path="resources" element={<Resources />} />
-          <Route path="tutor" element={<TutorPanel />} />
+          <Route
+            path="tutor"
+            element={
+              <RequireAuth role="tutor">
+                <TutorPanel />
+              </RequireAuth>
+            }
+          />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>

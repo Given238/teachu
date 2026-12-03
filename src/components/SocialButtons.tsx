@@ -1,4 +1,4 @@
-import { instagramUrl, tiktokUrl, whatsappUrl } from '../lib/config'
+import { instagramUrl, whatsappUrl } from '../lib/config'
 
 const cls =
   'flex items-center gap-2 rounded-[14px] border-2 border-ink px-4 py-3 font-extrabold text-ink no-underline ' +
@@ -32,13 +32,6 @@ export function SocialButtons() {
           <circle cx="17.5" cy="6.5" r="1" />
         </svg>
         Instagram
-      </a>
-      <a href={tiktokUrl} className={`${cls} bg-brand-blue`} target="_blank" rel="noreferrer">
-        <svg {...icon}>
-          <path d="M9 18V4c1 2.5 3.5 4 6 4" />
-          <circle cx="9" cy="18" r="3" />
-        </svg>
-        TikTok
       </a>
     </div>
   )
