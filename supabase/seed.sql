@@ -58,7 +58,7 @@ begin
   perform pg_temp.seed_user('a0000000-0000-4000-8000-000000000005', 'charlene@teachu.test',  demo_password, '{"role":"tutor","full_name":"Charlene","username":"charlene"}');
   perform pg_temp.seed_user('a0000000-0000-4000-8000-000000000006', 'daniela@teachu.test',   demo_password, '{"role":"tutor","full_name":"Daniela","username":"daniela"}');
   -- students (placeholder names)
-  perform pg_temp.seed_user('b0000000-0000-4000-8000-000000000001', 'siswa1@teachu.test', demo_password, '{"role":"student","full_name":"Kevin","username":"siswa1","grade":"10","school":"[Nama Sekolah]"}');
+  perform pg_temp.seed_user('b0000000-0000-4000-8000-000000000001', 'siswa1@teachu.test', demo_password, '{"role":"student","full_name":"Kevin","username":"siswa1","grade":"10","school":"SMAK PENABUR Gading Serpong"}');
   perform pg_temp.seed_user('b0000000-0000-4000-8000-000000000002', 'siswa2@teachu.test', demo_password, '{"role":"student","full_name":"[Siswa 2]","username":"siswa2","grade":"8","school":"[Nama Sekolah]"}');
   perform pg_temp.seed_user('b0000000-0000-4000-8000-000000000003', 'siswa3@teachu.test', demo_password, '{"role":"student","full_name":"[Siswa 3]","username":"siswa3","grade":"7","school":"[Nama Sekolah]"}');
 end;
