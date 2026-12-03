@@ -27,8 +27,8 @@ export async function fetchPublicTutor(id: string): Promise<PublicTutor | null> 
 
 export const tutorName = (t: PublicTutor) => t.profile?.full_name || 'Tutor teach’u'
 
-/** 40000 → "Rp 40rb+" */
-export const priceShort = (n: number | null) => (n == null ? 'Segera' : `Rp ${Math.round(n / 1000)}rb+`)
+/** 39999 → "Rp 39.999" */
+export const priceShort = (n: number | null) => (n == null ? 'Segera' : `Rp ${n.toLocaleString('id-ID')}`)
 
 /** 40000 → "Rp 40.000" */
 export const priceFull = (n: number) => `Rp ${n.toLocaleString('id-ID')}`
