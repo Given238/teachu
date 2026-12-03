@@ -17,7 +17,8 @@ export function SubjectCard({ subject, to = '/tutors', caption }: { subject: Sub
   if (subject.comingSoon) {
     return (
       <div className="relative flex min-h-[130px] flex-col justify-end gap-1.5 overflow-hidden rounded-3xl border-[3px] border-dashed border-[#B9ADB3] bg-[#F6F1EC] p-[22px] text-muted">
-        <Pill bg="#FFFFFF" className="mb-auto self-start border-2 border-ink">
+        {glyph}
+        <Pill bg="#FFFFFF" className="relative mb-auto self-start border-2 border-ink">
           Segera hadir
         </Pill>
         <strong className="relative font-heading text-[26px] text-muted-2">{subject.name}</strong>
