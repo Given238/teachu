@@ -11,15 +11,17 @@ export type Subject = {
   comingSoon?: boolean
   /** Tutor lined up for a coming-soon subject (their profile isn't public yet). */
   upcomingTutor?: string
+  /** Planned price per session for a coming-soon subject (rupiah). */
+  price?: number
 }
 
 export const SUBJECTS: Subject[] = [
   { name: 'Biologi', short: 'BIO', color: '#6BD81E', tint: '#D3F5B8', glyph: 'DNA', glyphColor: '#A6EE6E' },
   { name: 'Matematika', short: 'MTK', color: '#EF4B4B', tint: '#FFC9C9', glyph: '÷', glyphColor: '#FF8A8A' },
   { name: 'Programming', short: 'PRG', color: '#52BBEA', tint: '#C4E9FA', glyph: '</>', glyphColor: '#8ED6F5' },
-  { name: 'Fisika', short: 'FIS', color: '#E9E2DC', tint: '#EFE8E2', glyph: 'F', glyphColor: '#DDD3CB', comingSoon: true, upcomingTutor: 'Elizabeth' },
-  { name: 'Art', short: 'ART', color: '#E9E2DC', tint: '#EFE8E2', glyph: '✎', glyphColor: '#DDD3CB', comingSoon: true, upcomingTutor: 'Charlene' },
-  { name: 'Art – Crocheting', short: 'CRO', color: '#E9E2DC', tint: '#EFE8E2', glyph: '∞', glyphColor: '#DDD3CB', comingSoon: true, upcomingTutor: 'Daniela' },
+  { name: 'Fisika', short: 'FIS', color: '#E9E2DC', tint: '#EFE8E2', glyph: 'F', glyphColor: '#DDD3CB', comingSoon: true, upcomingTutor: 'Elizabeth', price: 44999 },
+  { name: 'Art', short: 'ART', color: '#E9E2DC', tint: '#EFE8E2', glyph: '✎', glyphColor: '#DDD3CB', comingSoon: true, upcomingTutor: 'Charlene', price: 34999 },
+  { name: 'Art – Crocheting', short: 'CRO', color: '#E9E2DC', tint: '#EFE8E2', glyph: '∞', glyphColor: '#DDD3CB', comingSoon: true, upcomingTutor: 'Daniela', price: 59999 },
 ]
 
 export const EXAM_TINT = '#FDF1A8'

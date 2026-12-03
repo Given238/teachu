@@ -24,6 +24,9 @@ export function SubjectCard({ subject, to = '/tutors', caption }: { subject: Sub
         <span className="relative font-bold">
           {subject.upcomingTutor ? `Bareng ${subject.upcomingTutor} · lagi disiapin` : 'Lagi disiapin, sabar ya!'}
         </span>
+        {subject.price != null && (
+          <span className="relative font-bold text-ink">Rp {subject.price.toLocaleString('id-ID')} / sesi</span>
+        )}
       </div>
     )
   }

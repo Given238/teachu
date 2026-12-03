@@ -70,7 +70,7 @@ $$;
 insert into public.tutor_profiles (id, bio, subjects, grades, modes, price_from, whatsapp, is_public) values
   ('a0000000-0000-4000-8000-000000000001', '[Bio Clement: 2–3 kalimat pakai gaya bicaramu sendiri.]',   '{Biologi}',            '7–9',  '{Online,Onsite}', 39999, null, true),
   ('a0000000-0000-4000-8000-000000000002', '[Bio Callysta: 2–3 kalimat pakai gaya bicaramu sendiri.]',  '{Matematika}',         '7–10', '{Online,Onsite}', 49999, null, true),
-  ('a0000000-0000-4000-8000-000000000003', '[Bio Given: 2–3 kalimat pakai gaya bicaramu sendiri.]',     '{Programming}',        '8–10', '{Online}',        39000, null, true),
+  ('a0000000-0000-4000-8000-000000000003', '[Bio Given: 2–3 kalimat pakai gaya bicaramu sendiri.]',     '{Programming}',        '8–10', '{Online}',        39999, null, true),
   ('a0000000-0000-4000-8000-000000000004', '[Bio Elizabeth]', '{Fisika}',             null, '{Online}', 44999, null, false),
   ('a0000000-0000-4000-8000-000000000005', '[Bio Charlene]',  '{Art}',                null, '{Onsite}', 34999, null, false),
   ('a0000000-0000-4000-8000-000000000006', '[Bio Daniela]',   '{"Art – Crocheting"}', null, '{Onsite}', 59999, null, false)
