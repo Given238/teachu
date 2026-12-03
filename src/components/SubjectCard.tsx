@@ -1,8 +1,7 @@
 import { Link } from 'react-router'
 import type { Subject } from '../lib/subjects'
-import { Pill } from './Pill'
 
-/** Big coloured subject tile from the landing page. Coming-soon subjects get a dashed grey card. */
+/** Big coloured subject tile from the landing page. */
 export function SubjectCard({ subject, to = '/tutors', caption }: { subject: Subject; to?: string; caption?: string }) {
   const glyph = (
     <span
@@ -13,24 +12,6 @@ export function SubjectCard({ subject, to = '/tutors', caption }: { subject: Sub
       {subject.glyph}
     </span>
   )
-
-  if (subject.comingSoon) {
-    return (
-      <div className="relative flex min-h-[130px] flex-col justify-end gap-1.5 overflow-hidden rounded-3xl border-[3px] border-dashed border-[#B9ADB3] bg-[#F6F1EC] p-[22px] text-muted">
-        {glyph}
-        <Pill bg="#FFFFFF" className="relative mb-auto self-start border-2 border-ink">
-          Segera hadir
-        </Pill>
-        <strong className="relative font-heading text-[26px] text-muted-2">{subject.name}</strong>
-        <span className="relative font-bold">
-          {subject.upcomingTutor ? `Bareng ${subject.upcomingTutor} · lagi disiapin` : 'Lagi disiapin, sabar ya!'}
-        </span>
-        {subject.price != null && (
-          <span className="relative font-bold text-ink">Rp {subject.price.toLocaleString('id-ID')} / sesi</span>
-        )}
-      </div>
-    )
-  }
 
   return (
     <Link

@@ -5,16 +5,15 @@ import { Button, ButtonLink } from '../components/Button'
 import { EmptyState } from '../components/EmptyState'
 import { Logo } from '../components/Logo'
 import { Chip } from '../components/Pill'
-import { SubjectCard } from '../components/SubjectCard'
 import { TutorCard, TutorCardSkeleton } from '../components/TutorCard'
 import { whatsappUrl } from '../lib/config'
-import { ACTIVE_SUBJECTS, COMING_SOON_SUBJECTS } from '../lib/subjects'
+import { SUBJECTS } from '../lib/subjects'
 import { fetchPublicTutors, tutorName } from '../lib/tutors'
 import { useAsync } from '../lib/useAsync'
 import { usePageMeta } from '../lib/usePageMeta'
 import { PublicLayout } from '../layouts/PublicLayout'
 
-const FILTERS = ['Semua', ...ACTIVE_SUBJECTS.map((s) => s.name)]
+const FILTERS = ['Semua', ...SUBJECTS.map((s) => s.name)]
 
 export default function Tutors() {
   const [params, setParams] = useSearchParams()
@@ -26,7 +25,7 @@ export default function Tutors() {
 
   usePageMeta(
     subject === 'Semua' ? 'Tutor kami' : `Tutor ${subject}`,
-    'Cari tutor sebaya untuk Biologi, Matematika, dan Programming. Lihat profil, harga, dan jadwalnya, lalu booking lewat WhatsApp.',
+    'Cari tutor sebaya untuk Biologi, Matematika, Fisika, Programming, dan Art. Lihat profil, harga, dan jadwalnya, lalu booking lewat WhatsApp.',
   )
 
   const pick = (s: string) => {
@@ -145,28 +144,6 @@ export default function Tutors() {
           </div>
         )}
 
-        <section aria-labelledby="segera-h" className="mt-6 flex flex-col gap-4 border-t-2 border-dashed border-[#E4A9CB] pt-8">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 id="segera-h" className="m-0 font-heading text-[26px] font-bold">
-                Segera hadir
-              </h2>
-              <p className="mt-1 mb-0 text-muted">Mapel baru lagi disiapin. Mau jadi yang pertama ikut?</p>
-            </div>
-            <ButtonLink
-              to={whatsappUrl("Halo teach'u! Aku mau daftar duluan buat mapel yang segera hadir.")}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Daftar via WhatsApp
-            </ButtonLink>
-          </div>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
-            {COMING_SOON_SUBJECTS.map((s) => (
-              <SubjectCard key={s.name} subject={s} />
-            ))}
-          </div>
-        </section>
       </div>
     </PublicLayout>
   )

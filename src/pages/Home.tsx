@@ -4,7 +4,7 @@ import { Mascot } from '../components/Mascot'
 import { SubjectCard } from '../components/SubjectCard'
 import { TutorCard, TutorCardSkeleton } from '../components/TutorCard'
 import { whatsappUrl } from '../lib/config'
-import { ACTIVE_SUBJECTS, COMING_SOON_SUBJECTS } from '../lib/subjects'
+import { SUBJECTS } from '../lib/subjects'
 import { fetchPublicTutors, priceShort, tutorName, type PublicTutor } from '../lib/tutors'
 import { useAsync } from '../lib/useAsync'
 import { usePageMeta } from '../lib/usePageMeta'
@@ -14,6 +14,9 @@ const PRICES = [
   { subject: 'Biologi', price: 'Rp 39.999', color: '#6BD81E' },
   { subject: 'Matematika', price: 'Rp 49.999', color: '#EF4B4B' },
   { subject: 'Programming', price: 'Rp 39.999', color: '#52BBEA' },
+  { subject: 'Fisika', price: 'Rp 44.999', color: '#BE6FE0' },
+  { subject: 'Art', price: 'Rp 34.999', color: '#EDD33A' },
+  { subject: 'Art – Crocheting', price: 'Rp 59.999', color: '#EC64B8' },
 ]
 
 const STEPS = [
@@ -41,7 +44,7 @@ function subjectCaption(subject: string, tutors: PublicTutor[] | undefined, load
 }
 
 export default function Home() {
-  usePageMeta(null, "Bimbel tutor sebaya: belajar Biologi, Matematika, dan Programming bareng tutor seumuranmu. Online atau onsite, Rp 39.999 – Rp 49.999 per sesi.")
+  usePageMeta(null, "Bimbel tutor sebaya: belajar Biologi, Matematika, Fisika, Programming, dan Art bareng tutor seumuranmu. Online atau onsite, Rp 34.999 – Rp 59.999 per sesi.")
   const { data: tutors, loading, error } = useAsync(fetchPublicTutors, [])
 
   return (
@@ -79,7 +82,7 @@ export default function Home() {
             </ButtonLink>
           </div>
           <p className="m-0 text-[15px] text-muted">
-            Onsite atau online via Zoom / Google Meet · Rp 39.999 – Rp 49.999 per sesi
+            Onsite atau online via Zoom / Google Meet · Rp 34.999 – Rp 59.999 per sesi
           </p>
         </div>
 
@@ -109,18 +112,13 @@ export default function Home() {
           Mau belajar apa?
         </h2>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
-          {ACTIVE_SUBJECTS.map((s) => (
+          {SUBJECTS.map((s) => (
             <SubjectCard
               key={s.name}
               subject={s}
               to={`/tutors?subject=${encodeURIComponent(s.name)}`}
               caption={subjectCaption(s.name, tutors, loading)}
             />
-          ))}
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
-          {COMING_SOON_SUBJECTS.map((s) => (
-            <SubjectCard key={s.name} subject={s} />
           ))}
         </div>
       </section>
@@ -181,7 +179,7 @@ export default function Home() {
               Harga ramah kantong pelajar
             </h2>
             <p className="m-0 text-[17px] leading-[1.6] text-line sm:text-lg">
-              Rp 39.999 – Rp 49.999 per sesi, tergantung mapel. Dashboard, catatan sesi, kalender, dan bank soal sudah
+              Rp 34.999 – Rp 59.999 per sesi, tergantung mapel. Dashboard, catatan sesi, kalender, dan bank soal sudah
               termasuk.
             </p>
             <ul className="m-0 mt-1 flex list-none flex-wrap gap-2.5 p-0">
@@ -199,7 +197,7 @@ export default function Home() {
           <div className="flex flex-[1_1_260px] flex-col gap-3 rounded-3xl bg-cream p-[26px] text-ink sm:flex-[0_1_340px]">
             <span className="text-[15px] font-bold text-muted">Mulai dari</span>
             <span className="font-heading text-[40px] font-bold sm:text-[46px]">
-              Rp 39.999<span className="text-[17px] font-semibold text-muted"> / sesi</span>
+              Rp 34.999<span className="text-[17px] font-semibold text-muted"> / sesi</span>
             </span>
             <ButtonLink to={whatsappUrl("Halo teach'u! Aku mau daftar les. Boleh info lebih lanjut?")} target="_blank" rel="noreferrer">
               Daftar via WhatsApp

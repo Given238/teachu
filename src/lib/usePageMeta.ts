@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 const SITE = "teach'u"
-const DEFAULT_DESC = "Bimbel tutor sebaya. Belajar bareng tutor seumuranmu: Biologi, Matematika, dan Programming, online atau onsite."
+const DEFAULT_DESC = "Bimbel tutor sebaya. Belajar bareng tutor seumuranmu: Biologi, Matematika, Fisika, Programming, dan Art, online atau onsite."
 
 /** Sets <title> and <meta name="description"> for the current page. */
 export function usePageMeta(title: string | null, description: string = DEFAULT_DESC) {
